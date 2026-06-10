@@ -1,0 +1,27 @@
+#
+# Werk Horizon — TRMNL private plugin, polling strategy.
+# Changes to this file are overwritten by `trmnlp pull`.
+# Docs: https://help.trmnl.com/en/articles/9510536-private-plugins
+#
+---
+strategy: polling
+name: Werk Horizon
+id: 299654
+polling_verb: get
+polling_url: https://werk.moritzbierling.com/api/views/horizon
+# CF Access service token. The client id is an identifier (not secret) and
+# is committed inline; the secret is a per-instance custom field, filled in
+# the TRMNL UI for production and from $CF_ACCESS_CLIENT_SECRET locally.
+polling_headers: 'CF-Access-Client-Id=5a8299cccebd17240eb23a3d5cd02206.access&CF-Access-Client-Secret={{ cf_access_secret }}'
+serverless_language: node
+refresh_interval: 15
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_body: ''
+framework_version: 3.1.1
+custom_fields:
+  - keyname: cf_access_secret
+    field_type: password
+    name: Cloudflare Access Secret
+    description: Service-token secret for werk.moritzbierling.com. Set per-instance; never committed.

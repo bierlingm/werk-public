@@ -1,0 +1,16 @@
+# Local preview server for Werk Epoch.
+#   CF_ACCESS_CLIENT_SECRET=... docker compose up
+# then open http://localhost:4567/full
+#
+# trmnlp bundles the node runtime, so src/transform.js runs in-container.
+services:
+  trmnlp:
+    image: trmnl/trmnlp:latest
+    pull_policy: always
+    command: ["serve"]
+    ports:
+      - "4567:4567"
+    environment:
+      - CF_ACCESS_CLIENT_SECRET
+    volumes:
+      - .:/plugin

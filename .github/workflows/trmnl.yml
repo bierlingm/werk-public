@@ -1,0 +1,53 @@
+name: TRMNL plugins
+
+# Lints the five trmnl-plugins on every change, and pushes them to TRMNL
+# when merged to main. Scoped by path so unrelated commits don't redeploy.
+on:
+  pull_request:
+    paths:
+      - 'trmnl-plugins/**'
+      - '.github/workflows/trmnl.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'trmnl-plugins/**'
+      - '.github/workflows/trmnl.yml'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [werk-focus, werk-horizon, werk-deadlines, werk-epoch, werk-tree]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: gem install trmnl_preview
+      - run: trmnlp lint
+        working-directory: trmnl-plugins/${{ matrix.plugin }}
+
+  push:
+    needs: lint
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    strategy:
+      # Serial: each push hits the TRMNL API; avoid racing five at once.
+      max-parallel: 1
+      matrix:
+        plugin: [werk-focus, werk-horizon, werk-deadlines, werk-epoch, werk-tree]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: gem install trmnl_preview
+      # Requires `id:` in each src/settings.yml (see MIGRATION.md) and a
+      # TRMNL_API_KEY repo secret. Until the cutover is done, this job is a
+      # no-op-by-failure — that's fine; the lint job is what gates PRs.
+      - run: trmnlp push --force
+        working-directory: trmnl-plugins/${{ matrix.plugin }}
+        env:
+          TRMNL_API_KEY: ${{ secrets.TRMNL_API_KEY }}

@@ -1,0 +1,19 @@
+# trmnlp local-dev config for Werk Focus.
+# Committed — holds env-var *references* only, never secret values.
+# {{ env.VAR }} is interpolated from the shell environment at serve time.
+---
+watch:
+  - .trmnlp.yml
+  - src
+
+# Supplies the settings.yml `cf_access_secret` custom field so local
+# `trmnlp serve`/`build` can poll werk through Cloudflare Access.
+# Export CF_ACCESS_CLIENT_SECRET first (see ../README.md).
+custom_fields:
+  cf_access_secret: "{{ env.CF_ACCESS_CLIENT_SECRET }}"
+
+framework_version: 3.1.1
+transform_runtime: enabled
+
+variables:
+  trmnl: {}

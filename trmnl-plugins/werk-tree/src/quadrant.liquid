@@ -1,0 +1,23 @@
+<div class="screen">
+  <div class="view">
+
+    {% if is_empty %}
+      <div class="layout layout--col">
+        <span class="title title--small">{{ empty_reason }}</span>
+      </div>
+    {% else %}
+      <div class="layout layout--col">
+        <span class="label label--small label--gray-out">tree · {{ totals_str }}</span>
+        {% for it in items %}
+          <span class="label label--small" data-clamp="1">{% if it.is_root %}{{ it.code }}{% else %}&nbsp;&nbsp;{{ it.code }}{% endif %} {{ it.desired }} {{ it.closure_bracket }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="title_bar">
+      <span class="title">werk · tree</span>
+      <span class="instance">{{ as_of }}</span>
+    </div>
+
+  </div>
+</div>

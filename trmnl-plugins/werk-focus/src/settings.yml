@@ -1,0 +1,19 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 3.1.1
+serverless_language: node
+polling_url: https://werk.moritzbierling.com/api/views/focus
+polling_headers: CF-Access-Client-Id=5a8299cccebd17240eb23a3d5cd02206.access&CF-Access-Client-Secret=##{{ cf_access_secret }}
+polling_body: ''
+id: 299383
+custom_fields:
+- keyname: cf_access_secret
+  field_type: password
+  name: Cloudflare Access Secret
+  description: Service-token secret for werk.moritzbierling.com. Set per-instance; never committed.
+name: Werk Focus
+refresh_interval: 15

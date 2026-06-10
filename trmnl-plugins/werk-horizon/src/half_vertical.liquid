@@ -1,0 +1,25 @@
+<div class="screen">
+  <div class="view">
+
+    {% if is_empty %}
+      <div class="layout layout--col">
+        <span class="title title--small">No active tensions.</span>
+      </div>
+    {% else %}
+      <div class="layout layout--col">
+        <span class="label label--small label--gray-out">horizon · pressing {{ count }}</span>
+        {% for it in items %}
+          {% unless it.empty %}
+            <span class="label label--small" data-clamp="1">{{ it.code }} {{ it.desired }} · {{ it.urgency_str }}</span>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="title_bar">
+      <span class="title">werk · horizon</span>
+      <span class="instance">{{ as_of }}</span>
+    </div>
+
+  </div>
+</div>

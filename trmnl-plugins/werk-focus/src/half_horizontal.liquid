@@ -1,0 +1,22 @@
+<div class="screen">
+  <div class="view">
+
+    {% if is_empty %}
+      <div class="layout layout--col">
+        <span class="title title--small">{{ empty_reason }}</span>
+      </div>
+    {% else %}
+      <div class="layout layout--col">
+        <span class="label label--large">{{ code }}{% if overdue %} · OVERDUE{% endif %}</span>
+        <span class="title title--small" data-clamp="3">{{ desired }}</span>
+        <span class="label label--small label--gray-out">{{ status }}{% if urgency_label != "" %} · {{ urgency_label }} {{ urgency_pct }}%{% endif %}</span>
+      </div>
+    {% endif %}
+
+    <div class="title_bar">
+      <span class="title">werk · focus</span>
+      <span class="instance">{{ as_of }}</span>
+    </div>
+
+  </div>
+</div>
