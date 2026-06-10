@@ -27,14 +27,21 @@ pub struct WerkServer {
 // ── Parameter structs ───────────────────────────────────────────────
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct OrientParam {
+    /// Include the live field snapshot (status counts, root tensions, overdue). Default: true.
+    #[serde(default)]
+    pub field: Option<bool>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct IdParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct ShowParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// Include ancestors, siblings, and engagement metrics.
     #[serde(default)]
@@ -132,7 +139,7 @@ pub struct AddParam {
     /// Temporal horizon (e.g., "2026", "2026-05", "2026-05-15").
     #[serde(default)]
     pub horizon: Option<String>,
-    /// Optional palette response action key. If creating a child with horizon triggers a containment violation, this action is applied automatically.
+    /// Optional palette response action key. If creating a child with horizon triggers a containment violation, this action is applied automatically. Valid keys: "dismiss" (keep as-is), "clip_child" (clip child deadline to parent's), "extend_parent" (extend parent deadline to child's), "promote_child" (reparent child to grandparent/root), "remove_child_deadline".
     #[serde(default)]
     pub palette_response: Option<String>,
 }
@@ -149,7 +156,7 @@ pub struct ComposeParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct RealityParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// New current reality text.
     pub value: String,
@@ -160,7 +167,7 @@ pub struct RealityParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct DesireParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// New desired state text.
     pub value: String,
@@ -171,7 +178,7 @@ pub struct DesireParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct ResolveParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// When resolution actually happened (e.g., "yesterday", "2026-03-20").
     #[serde(default)]
@@ -180,7 +187,7 @@ pub struct ResolveParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct ReopenParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// Reason for reopening (optional).
     #[serde(default)]
@@ -199,7 +206,7 @@ pub struct UndoGestureParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct ReleaseParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// Reason for releasing.
     pub reason: String,
@@ -207,35 +214,35 @@ pub struct ReleaseParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct MoveParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// New parent ID (omit to make root).
     #[serde(default)]
     pub parent: Option<String>,
-    /// Optional palette response action key. If the move creates a containment violation, this action is applied automatically.
+    /// Optional palette response action key. If the move creates a containment violation, this action is applied automatically. Valid keys: "dismiss", "clip_child", "extend_parent", "promote_child", "remove_child_deadline".
     #[serde(default)]
     pub palette_response: Option<String>,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct PositionParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// Position number (1-based).
     pub position: i32,
-    /// Optional palette response action key (e.g., "swap_positions", "move_before", "hold_tension"). If sequencing pressure is detected, this action is applied automatically.
+    /// Optional palette response action key. If sequencing pressure is detected, this action is applied automatically. Valid keys: "dismiss" (keep as-is), "swap_positions" (swap with predecessor), "move_before" (take predecessor's position), "hold_tension" (remove position).
     #[serde(default)]
     pub palette_response: Option<String>,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct HorizonParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// New horizon value, "none" to clear, or omit to display current.
     #[serde(default)]
     pub value: Option<String>,
-    /// Optional palette response action key (e.g., "clip_child", "extend_parent", "promote_child", "remove_child_deadline"). If a containment violation is detected, this action is applied automatically instead of returning signals for separate handling.
+    /// Optional palette response action key. If a containment violation is detected, this action is applied automatically instead of returning signals for separate handling. Valid keys: "dismiss" (keep as-is), "clip_child" (clip child deadline to parent's), "extend_parent" (extend parent deadline to child's), "promote_child" (reparent child to grandparent/root), "remove_child_deadline".
     #[serde(default)]
     pub palette_response: Option<String>,
 }
@@ -267,7 +274,7 @@ pub struct NoteListParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct SnoozeParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// Date to snooze until (+3d, +2w, +1m, or YYYY-MM-DD).
     #[serde(default)]
@@ -279,7 +286,7 @@ pub struct SnoozeParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct RecurParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// Recurrence interval (+1d, +1w, +2w, +1m).
     #[serde(default)]
@@ -291,19 +298,19 @@ pub struct RecurParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct EpochParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct EpochListParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct EpochShowParam {
-    /// Tension ID, short code, or ULID prefix.
+    /// Tension reference: short code ("42" or "#42") or ULID prefix (4+ chars).
     pub id: String,
     /// Epoch number to show.
     pub epoch: usize,
@@ -320,7 +327,7 @@ pub struct BatchParam {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct LogParam {
-    /// Tension ID, short code, or address. Omit for cross-tension timeline.
+    /// Tension reference or deep address. Omit for cross-tension timeline. Accepts: "#42" or "42" (tension), "#42~e3" (epoch 3 of tension 42), "#42@2026-03" (tension 42 as of March 2026), or a ULID prefix.
     #[serde(default)]
     pub id: Option<String>,
     /// Text search across epoch snapshots.
@@ -441,6 +448,10 @@ fn load_signal_thresholds(workspace: &Workspace) -> werk_shared::SignalThreshold
 }
 
 fn resolve_id(tensions: &[werk_core::Tension], id: &str) -> Result<werk_core::Tension, McpError> {
+    // Accept the display form "#42" everywhere a short code is accepted —
+    // every werk output renders short codes with the leading hash, so agents
+    // echo it back.
+    let id = id.trim().strip_prefix('#').unwrap_or(id.trim());
     let resolver = PrefixResolver::new(tensions.to_vec());
     resolver.resolve(id).map(|t| t.clone()).map_err(werk_err)
 }
@@ -806,6 +817,118 @@ impl WerkServer {
     }
 
     // ── Read tools ──────────────────────────────────────────────
+
+    #[tool(
+        description = "Orient yourself: returns a compressed primer on werk's concepts, vocabulary, addressing, and conventions, plus a live snapshot of the field (status counts, root tensions, overdue). Call this first if you have not worked with this werk store before."
+    )]
+    async fn orient(
+        &self,
+        Parameters(p): Parameters<OrientParam>,
+    ) -> Result<CallToolResult, McpError> {
+        let primer = serde_json::json!({
+            "what": "werk holds structural tensions: desire-reality pairs organized in a tree. The gap between a desired outcome and current reality generates energy for action. Children of a tension are its theory of closure — the user's current hypothesis of how to cross the gap.",
+            "core_law": "Desired outcome above current reality. The instrument computes facts and signals only from standards the user set (deadlines, order, articulated desire); interpretation belongs to the practitioner. Do not invent deadlines or judgments the user did not supply.",
+            "vocabulary": {
+                "tension": "A desire-reality pair. The unit of structure.",
+                "theory_of_closure": "A tension's children: the composed steps bridging reality to desire. Hypotheses, not fixed structure.",
+                "positioned": "Committed to a place in the order of operations (position is 1-based; 1 is next).",
+                "held": "Acknowledged but not yet sequenced (no position). Candidates for the theory of closure.",
+                "frontier": "Where accomplished reality meets remaining theory — what is actionable now.",
+                "gesture": "The unit of meaningful change. Every mutation tool call is one gesture; gestures are the unit of undo and history.",
+                "epoch": "A snapshot of a tension's delta (desire + reality + children) at a phase transition. Reality/desire updates create epoch boundaries by default.",
+                "logbase": "The queryable substrate of all prior epochs across all tensions, linked by provenance (splits/merges).",
+                "resolve_vs_release": "resolve = accomplished (it becomes reality). release = let go without accomplishment (requires a reason). Both are significant structural moves.",
+                "horizon": "A deadline with variable precision ('2026', '2026-05', '2026-05-15'). '2026-05' means by end of May.",
+                "signals": "Surfaced by exception: overdue, containment_violation (child deadline exceeds parent's), sequencing_pressure (ordered later but due earlier), critical_path (child deadline crowds parent's).",
+            },
+            "addressing": {
+                "short_code": "\"42\" or \"#42\" — the user-facing tension reference. Prefer this over ULIDs.",
+                "epoch": "\"#42~e3\" — epoch 3 of tension 42 (query_logbase).",
+                "temporal": "\"#42@2026-03\" — tension 42's epochs since March 2026 (query_logbase).",
+                "ulid_prefix": "Any 4+ char prefix of a tension's ULID.",
+            },
+            "palette_actions": {
+                "containment_violation": ["dismiss", "clip_child", "extend_parent", "promote_child", "remove_child_deadline"],
+                "sequencing_pressure": ["dismiss", "swap_positions", "move_before", "hold_tension"],
+                "note": "Pass one of these as palette_response on add/horizon/move/position to resolve the signal in the same call; otherwise the signal is returned for separate handling.",
+            },
+            "workflow": {
+                "read": "tree (hierarchy) → list (filtered queries) → show (one tension, full=true for context) → stats (field aggregates) → query_logbase (history).",
+                "mutate": "add (new tension or child) → reality/desire (narrative beats, honest compressions) → position/hold (sequence) → resolve/release (close). batch for multi-step edits, undo_gesture to revert.",
+                "practice": "When you complete work that advances a tension, update its reality with a precise compression of what is now true. Keep root tensions few and honest.",
+            },
+        });
+
+        let field = if p.field != Some(false) {
+            match open_store() {
+                Ok((_ws, store)) => {
+                    let tensions = store.list_tensions().map_err(|e| err(e.to_string()))?;
+                    let now = Utc::now();
+                    let active: Vec<_> = tensions
+                        .iter()
+                        .filter(|t| t.status == TensionStatus::Active)
+                        .collect();
+                    let resolved = tensions
+                        .iter()
+                        .filter(|t| t.status == TensionStatus::Resolved)
+                        .count();
+                    let released = tensions
+                        .iter()
+                        .filter(|t| t.status == TensionStatus::Released)
+                        .count();
+                    let held = active.iter().filter(|t| t.position.is_none()).count();
+                    let positioned = active.len() - held;
+
+                    let mut overdue: Vec<serde_json::Value> = active
+                        .iter()
+                        .filter(|t| t.horizon.as_ref().map(|h| h.is_past(now)).unwrap_or(false))
+                        .map(|t| {
+                            serde_json::json!({
+                                "short_code": t.short_code,
+                                "desired": t.desired,
+                                "horizon": t.horizon.as_ref().map(|h| h.to_string()),
+                            })
+                        })
+                        .collect();
+                    overdue.truncate(10);
+
+                    let roots: Vec<serde_json::Value> = active
+                        .iter()
+                        .filter(|t| t.parent_id.is_none())
+                        .map(|t| {
+                            serde_json::json!({
+                                "short_code": t.short_code,
+                                "desired": t.desired,
+                                "horizon": t.horizon.as_ref().map(|h| h.to_string()),
+                            })
+                        })
+                        .collect();
+
+                    serde_json::json!({
+                        "counts": {
+                            "active": active.len(),
+                            "resolved": resolved,
+                            "released": released,
+                            "held": held,
+                            "positioned": positioned,
+                        },
+                        "roots": roots,
+                        "overdue": overdue,
+                    })
+                }
+                Err(e) => serde_json::json!({
+                    "unavailable": format!("no workspace discovered: {}", e),
+                }),
+            }
+        } else {
+            serde_json::Value::Null
+        };
+
+        json_result(&serde_json::json!({
+            "primer": primer,
+            "field": field,
+        }))
+    }
 
     #[tool(
         description = "Show tension details including desired/actual state, status, frontier, temporal signals, children, and recent mutations. Pass full=true to include ancestors, siblings, and engagement metrics."
@@ -2683,20 +2806,56 @@ impl WerkServer {
         }
 
         let id_str = p.id.unwrap();
-        let resolver = PrefixResolver::new(tensions.clone());
-        let tension = resolver.resolve(&id_str).map_err(|e| err(e.to_string()))?;
 
-        let mut epochs = store
+        // Deep addresses: #42~e3 narrows to one epoch, #42@2026-03 acts as a
+        // since filter. Plain #42/42 and ULID prefixes resolve as usual.
+        let mut epoch_filter: Option<usize> = None;
+        let mut since = p.since.clone();
+        let mut lookup = id_str.clone();
+        if let Ok(addr) = werk_core::parse_address(&id_str) {
+            match addr {
+                werk_core::Address::Tension(n) => lookup = n.to_string(),
+                werk_core::Address::Epoch { tension, epoch_num } => {
+                    lookup = tension.to_string();
+                    epoch_filter = Some(epoch_num);
+                }
+                werk_core::Address::TensionAt { tension, timespec } => {
+                    lookup = tension.to_string();
+                    since = Some(timespec);
+                }
+                _ => {}
+            }
+        }
+        let tension = resolve_id(&tensions, &lookup)?;
+
+        let epochs = store
             .get_epochs(&tension.id)
             .map_err(|e| err(e.to_string()))?;
 
-        if let Some(ref since) = p.since {
+        // Number epochs before filtering so addresses stay stable.
+        let mut epochs: Vec<(usize, _)> = epochs
+            .into_iter()
+            .enumerate()
+            .map(|(i, e)| (i + 1, e))
+            .collect();
+
+        if let Some(n) = epoch_filter {
+            epochs.retain(|(num, _)| *num == n);
+            if epochs.is_empty() {
+                return Err(err(format!(
+                    "epoch {} not found for tension #{}",
+                    n,
+                    tension.short_code.unwrap_or_default()
+                )));
+            }
+        }
+        if let Some(ref since) = since {
             let cutoff = parse_mcp_timespec(since).map_err(|e| err(e))?;
-            epochs.retain(|e| e.timestamp >= cutoff);
+            epochs.retain(|(_, e)| e.timestamp >= cutoff);
         }
         if let Some(ref search) = p.search {
             let term = search.to_lowercase();
-            epochs.retain(|e| {
+            epochs.retain(|(_, e)| {
                 e.desire_snapshot.to_lowercase().contains(&term)
                     || e.reality_snapshot.to_lowercase().contains(&term)
             });
@@ -2711,10 +2870,9 @@ impl WerkServer {
         if p.compare {
             let entries: Vec<serde_json::Value> = epochs
                 .iter()
-                .enumerate()
-                .map(|(i, e)| {
+                .map(|(num, e)| {
                     serde_json::json!({
-                        "number": i + 1,
+                        "number": num,
                         "timestamp": e.timestamp.to_rfc3339(),
                         "desire_snapshot": e.desire_snapshot,
                         "reality_snapshot": e.reality_snapshot,
@@ -2732,10 +2890,9 @@ impl WerkServer {
 
         let epoch_entries: Vec<serde_json::Value> = epochs
             .iter()
-            .enumerate()
-            .map(|(i, e)| {
+            .map(|(num, e)| {
                 serde_json::json!({
-                    "number": i + 1,
+                    "number": num,
                     "id": e.id,
                     "timestamp": e.timestamp.to_rfc3339(),
                     "desire_snapshot": e.desire_snapshot,
@@ -3239,6 +3396,40 @@ impl WerkServer {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use werk_core::Tension;
+
+    fn tension(id: &str, short_code: i32) -> Tension {
+        let mut t = Tension::new("desired", "actual").unwrap();
+        t.id = id.to_string();
+        t.short_code = Some(short_code);
+        t
+    }
+
+    #[test]
+    fn resolve_id_accepts_display_form_with_hash() {
+        let tensions = vec![tension("01ARZ3NDEKTSV4RRFFQ69G5FAV", 42)];
+        assert_eq!(resolve_id(&tensions, "42").unwrap().short_code, Some(42));
+        assert_eq!(resolve_id(&tensions, "#42").unwrap().short_code, Some(42));
+        assert_eq!(
+            resolve_id(&tensions, " #42 ").unwrap().short_code,
+            Some(42)
+        );
+        assert!(resolve_id(&tensions, "#99").is_err());
+    }
+
+    #[test]
+    fn resolve_id_still_matches_ulid_prefix() {
+        let tensions = vec![tension("01ARZ3NDEKTSV4RRFFQ69G5FAV", 7)];
+        assert_eq!(
+            resolve_id(&tensions, "01ARZ3ND").unwrap().short_code,
+            Some(7)
+        );
+    }
+}
+
 // ── ServerHandler impl ──────────────────────────────────────────────
 
 #[tool_handler]
@@ -3246,9 +3437,21 @@ impl ServerHandler for WerkServer {
     fn get_info(&self) -> ServerInfo {
         ServerInfo::new(ServerCapabilities::builder().enable_tools().build()).with_instructions(
             "werk is an operative instrument for structural dynamics practice. \
-                 It manages tensions (desire-reality pairs) organized in a tree structure. \
-                 Use read tools (show, tree, list, stats) to understand the current state, \
-                 and gesture tools (add, resolve, reality, desire, etc.) to mutate it."
+                 It manages tensions (desire-reality pairs) organized in a tree structure: \
+                 the gap between desired outcome and current reality generates energy for \
+                 action, and a tension's children are the theory of closure — the current \
+                 hypothesis of how to cross that gap. \
+                 If this store is new to you, call `orient` first: it returns the vocabulary, \
+                 addressing schemes (#42, #42~e3), palette action keys, and a live field \
+                 snapshot. \
+                 Use read tools (show, tree, list, search, stats, query_logbase) to understand \
+                 the current state, and gesture tools (add, reality, desire, position, resolve, \
+                 release, etc.) to mutate it. Reference tensions by short code (\"42\" or \"#42\"). \
+                 Every mutation is a gesture (the unit of undo and history). When your work \
+                 advances a tension, update its reality with an honest compression of what is \
+                 now true. The instrument computes facts and signals only from user-set \
+                 standards; interpretation belongs to the practitioner — do not invent \
+                 deadlines or judgments the user did not supply."
                 .to_string(),
         )
     }
