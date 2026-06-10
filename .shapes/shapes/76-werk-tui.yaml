@@ -1,0 +1,29 @@
+id: 76
+name: "werk-tui"
+description: |
+  TUI crate. Hosts the state machine (NORMAL/INPUT/FOCUSED/ORIENTED/
+  PATHWAY), key bindings, deck/survey/ground views, the operating
+  envelope rendering, and the session lifecycle.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "TUI crate: state machine, views, envelope rendering, session lifecycle"
+  source: "ai"
+  goals: |
+    - Realize the operating envelope as the landing surface
+    - Manage per-process sessions
+    - Render the spatial law correctly across breakpoints
+  rationale: |
+    The TUI is the primary inhabited surface; its correctness is what
+    sustains operative practice.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-tui
+        metadata:
+          summary: TUI crate
+    role: primary

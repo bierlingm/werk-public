@@ -1,0 +1,26 @@
+id: 46
+name: "Deck View"
+description: |
+  Navigate structure, see time. The projection that foregrounds one
+  tension's theory of closure with temporal annotations on the spine.
+  The primary view — where the user inhabits a single tension's structure.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Single-tension projection: foreground structure, annotate time on spine"
+  source: "ai"
+  goals: |
+    - Make a single tension's theory of closure the primary surface
+    - Carry temporal annotations on the left spine
+  rationale: |
+    Operative work happens inside one tension at a time; the deck view is
+    that inhabited place.
+parents:
+  - id: 67
+    role: view
+children:
+  - shape: 48
+    role: layout
+  - shape: 50
+    role: spine

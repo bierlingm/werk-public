@@ -1,0 +1,31 @@
+id: 13
+name: "Gesture"
+description: |
+  The unit of meaningful action. A single intentional act that may involve
+  one or more mutations. Carries gesture_id linking mutations together;
+  optionally belongs to a session. CLI commands and batch operations are
+  each a single gesture.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Atomic operative act; mutations grouped under one gesture_id; the unit of undo and history"
+  source: "ai"
+  goals: |
+    - Group co-intentional mutations under one gesture_id
+    - Make gesture (not mutation) the unit for undo, history, and interpretation
+    - Carry optional session_id; null for sessionless gestures (CLI, agent)
+  rationale: |
+    Mutations are too granular to read; gestures are the smallest meaningful
+    event. In an operative tradition technique manifests as gesture.
+parents:
+  - id: 3
+    role: unit-of-change
+children:
+  - shape: 14
+    role: atomic-component
+  - shape: 15
+    role: enclosing-context
+constraints:
+  - 6
+  - 12

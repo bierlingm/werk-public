@@ -1,0 +1,21 @@
+id: 27
+name: "Horizon Drift"
+description: |
+  Deadline moved — direction and magnitude. A signal computed from the
+  user's own deadline mutations, surfaced contextually when deadlines
+  shift meaningfully.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Layer-2 signal: deadline moved; direction + magnitude from user mutations"
+  source: "ai"
+  goals: |
+    - Make moving deadlines visible without nagging
+    - Carry magnitude and direction for honest readback
+  rationale: |
+    Quiet deadline drift is one of the most common forms of dishonest
+    structure. Naming it preserves the practice's reality-facing posture.
+parents:
+  - id: 4
+    role: signal

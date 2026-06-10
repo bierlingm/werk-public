@@ -1,0 +1,27 @@
+id: 9
+name: "Epoch"
+description: |
+  A period of action within a single delta — executing a theory of closure
+  against a stable desire–reality pair. Stored as a snapshot of desire,
+  reality, and children state at the moment of phase transition.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Closed period within a delta; snapshot at phase transition; unit of log entry"
+  source: "ai"
+  goals: |
+    - Crystallize within-epoch movement at phase-transition boundaries
+    - Provide the unit on which the logbook is queryable
+    - Support both auto-boundary detection (reality/desire updates) and manual epoch gestures
+  rationale: |
+    Linear edit history is too granular to read structurally. Epochs give
+    the right grain: a closed period of executing one theory of closure.
+parents:
+  - id: 7
+    role: snapshot
+children:
+  - shape: 10
+    role: boundary
+  - shape: 11
+    role: sequence

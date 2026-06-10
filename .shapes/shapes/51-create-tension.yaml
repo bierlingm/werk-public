@@ -1,0 +1,20 @@
+id: 51
+name: "Create Tension"
+description: |
+  Articulate a new desire–reality pair. The originary gesture — every
+  structure begins here.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Articulate a new desire–reality pair as a tension"
+  source: "ai"
+  goals: |
+    - Require both desire and reality at creation
+    - Assign a short code immediately
+  rationale: |
+    A tension without both poles cannot generate structural energy; the
+    create gesture must enforce that.
+parents:
+  - id: 3
+    role: gesture

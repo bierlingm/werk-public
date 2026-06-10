@@ -1,0 +1,25 @@
+id: 49
+name: "Ground Mode"
+description: |
+  The debrief and study surface — when you're not flying, you're on the
+  ground. Examine field statistics, epoch history, recent gestures,
+  session history, telemetry. Carries all three output layers including
+  practice-layer analysis, framed as analytical material for the
+  practitioner (or AI assistant) to interpret.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Debrief/study surface; carries Layer 3 analysis explicitly framed as analytical"
+  source: "ai"
+  goals: |
+    - Provide one place where Layer 3 lives, framed for study
+    - Surface telemetry as raw material, not as instrument assertions
+  rationale: |
+    The practitioner needs to study patterns without the instrument
+    pretending to interpret them; ground mode is that contract.
+parents:
+  - id: 67
+    role: view
+constraints:
+  - 7

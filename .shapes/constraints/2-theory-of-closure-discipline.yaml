@@ -1,0 +1,25 @@
+id: 2
+name: "Theory of Closure Discipline"
+description: |
+  Children of a tension are not "sub-items" but the user's *current theory
+  of how to cross the gap*. The instrument's vocabulary, prompts, and
+  rendering should preserve this framing rather than collapsing to a
+  generic task-list aesthetic.
+kind: "guideline"
+rule: |
+  Wording, prompts, help text, and rendering related to a tension's
+  children describe them as theory of closure / action steps / candidates,
+  never as "sub-tasks" or "to-dos."
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "guideline"
+  summary: "Children are theory of closure; vocabulary must not collapse to to-do"
+  source: "ai"
+  rationale: |
+    Vocabulary drift is how operative tools become task managers; the
+    framing is what keeps the practice operative.
+  verification_method: |
+    Review of UI strings and help text on every PR that touches children
+    rendering.

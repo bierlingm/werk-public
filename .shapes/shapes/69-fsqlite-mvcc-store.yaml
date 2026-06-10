@@ -1,0 +1,26 @@
+id: 69
+name: "fsqlite MVCC Store"
+description: |
+  The persistence substrate. fsqlite (FrankenSQLite) with MVCC concurrent
+  writers enabled (`PRAGMA fsqlite.concurrent_mode=ON`). Multiple processes
+  can safely write simultaneously — conflicts are detected at the page
+  level and retried with exponential backoff. The advisory file lock has
+  been removed.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "fsqlite with MVCC concurrent writers; page-level conflict detection"
+  source: "ai"
+  goals: |
+    - Allow TUI + CLI + MCP to write the same store simultaneously
+    - Detect conflicts at the page level with retry
+    - Stay file-based (no separate server)
+  rationale: |
+    Multi-surface use requires concurrent writers; an advisory lock was
+    fragile and removed in favor of MVCC.
+parents:
+  - id: 1
+    role: substrate
+constraints:
+  - 18

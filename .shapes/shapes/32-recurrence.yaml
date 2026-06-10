@@ -1,0 +1,21 @@
+id: 32
+name: "Recurrence"
+description: |
+  A tension that re-activates on an interval after resolution. When
+  resolved, it is automatically reopened after the interval. For recurring
+  practices, reviews, or maintenance rhythms.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Tension that reopens on an interval after resolution"
+  source: "ai"
+  goals: |
+    - Encode practice rhythms structurally rather than as repeated creation
+    - Preserve epoch history across recurrence cycles
+  rationale: |
+    Practice has rhythm; reviews and reflections recur. Without recurrence
+    the user re-creates the same tension forever, losing continuity.
+parents:
+  - id: 4
+    role: gesture

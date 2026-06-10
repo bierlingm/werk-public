@@ -1,0 +1,41 @@
+id: 2
+name: "Architecture of Space"
+description: |
+  How the instrument's navigational and visual space is structured. Defines
+  dimensions, positions within them, limits, and the one spatial law from
+  which everything else derives.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Spatial structure: the one law, four nav axes, envelope as window on the stream"
+  source: "ai"
+  goals: |
+    - Encode desire-above-reality as an absolute vertical invariant
+    - Provide four independent navigational axes (pitch, roll, yaw, zoom)
+    - Distinguish frontier (fact), envelope (zone), cursor (focus) as nested but independent
+    - Make screen boundaries carry peripheral signal
+  rationale: |
+    A practitioner cannot inhabit a structure whose vertical orientation is
+    ambiguous. Fixing one spatial law and deriving everything else gives the
+    instrument a stable spatial grammar across surfaces and widths.
+parents:
+  - id: 1
+    role: framework
+children:
+  - shape: 38
+    role: axis
+  - shape: 39
+    role: axis
+  - shape: 40
+    role: axis
+  - shape: 41
+    role: axis
+  - shape: 42
+    role: navigation-typology
+  - shape: 43
+    role: spatial-concept
+  - shape: 45
+    role: spatial-concept
+constraints:
+  - 1

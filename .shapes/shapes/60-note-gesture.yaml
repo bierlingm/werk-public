@@ -1,0 +1,22 @@
+id: 60
+name: "Note (gesture)"
+description: |
+  Articulate an observation, a shift in understanding, a question, or an
+  insight. A note is simultaneously perception (to notice), record (to
+  compress), and performance (the musical sense). A first-class operative
+  gesture.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Record an observation as a first-class artifact on a tension"
+  source: "ai"
+  goals: |
+    - Make noting cheap (`werk note 42 \"text\"`)
+    - Address notes deeply (#42.n3)
+  rationale: |
+    Noticing is structural; treating notes as edit comments loses their
+    operative weight.
+parents:
+  - id: 3
+    role: gesture

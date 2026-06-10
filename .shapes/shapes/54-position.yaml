@@ -1,0 +1,20 @@
+id: 54
+name: "Position"
+description: |
+  Place a step in the order of operations — commit it to a place in the
+  sequence. Moves a held step into the theory of closure proper.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Commit a step to a place in the order of operations"
+  source: "ai"
+  goals: |
+    - Make positional commitment explicit and reversible
+    - Surface sequencing pressure when position conflicts with deadlines
+  rationale: |
+    Position is a commitment of judgment; treating it as a side-effect
+    of creation loses that commitment.
+parents:
+  - id: 3
+    role: gesture

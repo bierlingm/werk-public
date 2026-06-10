@@ -1,0 +1,22 @@
+id: 15
+name: "Dry-Run on Destructive Commands"
+description: |
+  `resolve`, `rm`, `move`, `split`, `merge` all support `--dry-run` for
+  preview without mutation.
+kind: "requirement"
+rule: |
+  Every destructive command supports `--dry-run` and prints a preview of
+  what would change, without performing any write.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "requirement"
+  summary: "Destructive commands must offer --dry-run"
+  source: "ai"
+  rationale: |
+    Agents in particular need to preview before committing; without
+    dry-run, irreversible mistakes propagate.
+  verification_method: |
+    Integration test that every destructive command's --dry-run leaves
+    state unchanged.

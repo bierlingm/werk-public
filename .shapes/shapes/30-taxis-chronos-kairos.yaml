@@ -1,0 +1,22 @@
+id: 30
+name: "Taxis, Chronos, Kairos"
+description: |
+  Three temporal orientations that coexist (not modes to switch between):
+  taxis (sequence and order — the deck view's primary axis), chronos
+  (calendar and deadline — the survey view's primary axis), kairos
+  (readiness and opportunity — what the frontier surfaces).
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Three coexisting temporal orientations; each foregrounded by a different surface"
+  source: "ai"
+  goals: |
+    - Render position from taxis, deadline from chronos, frontier from kairos
+    - Avoid forcing a single temporal frame on the user
+  rationale: |
+    Operative practice navigates all three at once. A tool that supports
+    only one of them collapses the practitioner's lived temporal field.
+parents:
+  - id: 4
+    role: orientation

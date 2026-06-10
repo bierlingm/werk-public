@@ -1,0 +1,24 @@
+id: 43
+name: "Frontier of Action"
+description: |
+  A conceptual boundary: where NOW falls on the time/order stream. The
+  fact of where accomplished meets remaining. Exists whether or not the
+  user is looking at it.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "The fact of where accomplished meets remaining; independent of cursor and envelope"
+  source: "ai"
+  goals: |
+    - Treat as a fact, not an interaction surface
+    - Distinguish from the operating envelope (interaction zone) and cursor (focus)
+  rationale: |
+    Conflating the frontier (fact) with the envelope (zone) loses the
+    distinction between the present moment as fact and as workspace.
+parents:
+  - id: 2
+    role: spatial-concept
+children:
+  - shape: 44
+    role: interaction-zone

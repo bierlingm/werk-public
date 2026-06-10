@@ -1,0 +1,25 @@
+id: 56
+name: "Resolve"
+description: |
+  Mark a step as accomplished — it becomes reality. Resolution does not
+  delete; it transforms the step from remaining theory into accomplished
+  trace. A resolved step *was* load-bearing ground at the time of
+  resolution; whether it remains so depends on whether reality holds.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Mark accomplished; transformation across the frontier, not deletion"
+  source: "ai"
+  goals: |
+    - Preserve resolved steps as trace
+    - Record both actual_at and reported timestamp
+    - Trigger candidate epoch boundary
+  rationale: |
+    Deleting on resolution erases the trace that makes the logbook
+    structurally legible.
+parents:
+  - id: 3
+    role: gesture
+constraints:
+  - 10

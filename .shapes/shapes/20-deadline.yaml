@@ -1,0 +1,25 @@
+id: 20
+name: "Deadline"
+description: |
+  User-set primitive. When a step needs to be done by. Variable precision
+  (day/week/month/quarter/year) implies a window — "April" means "by end of
+  April" (deadline edge = April 30, window = April 1–30). The semantic
+  weight (hard external vs soft internal) is the user's business; the
+  instrument treats all deadlines the same computationally.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "User-set temporal commitment with implied precision window"
+  source: "ai"
+  goals: |
+    - Anchor every temporal computation to a user-supplied commitment
+    - Support variable precision so the user matches granularity to intent
+  rationale: |
+    The instrument cannot originate deadlines (Standard of Measurement).
+    Variable precision lets the user commit at the granularity that fits.
+parents:
+  - id: 4
+    role: primitive
+constraints:
+  - 3

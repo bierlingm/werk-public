@@ -1,0 +1,47 @@
+id: 6
+name: "Tension"
+description: |
+  A desire–reality pair held in structural relationship. The gap between
+  them generates the energy for creative action. The fundamental structural
+  unit of the instrument. Tensions form a tree via parent edges; children
+  are the parent's current theory of closure, not mere "sub-items."
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Desire–reality pair as fundamental structural unit; children are theory of closure"
+  source: "ai"
+  goals: |
+    - Carry articulated desire (top) and current reality (bottom)
+    - Support hierarchical composition where children = theory of closure
+    - Track lifecycle: proposed → active → resolved | released | snoozed
+    - Carry deadline, order, recurrence, snooze-until as user-set facets
+  rationale: |
+    Without an explicit desire–reality pair the gap cannot be named, and
+    without a named gap there is nothing for the instrument to compute
+    against. The tension is the smallest sufficient unit.
+parents:
+  - id: 1
+    role: structural-unit
+children:
+  - shape: 7
+    role: versioning
+  - shape: 8
+    role: composition
+  - shape: 19
+    role: artifact
+constraints:
+  - 1
+  - 2
+  - 10
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-core/src/tension.rs
+        metadata:
+          summary: Tension struct, lifecycle states, facets
+      - scheme: path
+        value: specs/tension.qnt
+        metadata:
+          summary: Quint lifecycle state machine
+    role: primary

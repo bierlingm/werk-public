@@ -1,0 +1,22 @@
+id: 29
+name: "Actual vs Reported Resolution"
+description: |
+  Two recorded temporal facts: actual_at (when the step was done in
+  reality) and timestamp (when the user marked it done in the instrument).
+  The gap is engagement-pattern data.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Two recorded resolution timestamps; gap is engagement-pattern data"
+  source: "ai"
+  goals: |
+    - Auto-record reported timestamp at resolution
+    - Allow `--actual-at` override for "I did this yesterday" cases
+    - Keep the gap available to ground-mode analysis
+  rationale: |
+    Honest resolution requires room for "I just got around to logging it";
+    forcing a single timestamp loses the engagement-pattern signal.
+parents:
+  - id: 4
+    role: recorded

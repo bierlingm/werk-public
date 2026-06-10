@@ -1,0 +1,25 @@
+id: 8
+name: "Operative, Not Managerial"
+description: |
+  Werk serves operations (closing gaps), not management (coordination
+  topology). The instrument does not track dependencies between tensions,
+  enforce permissions on gestures, manage resource allocation, or
+  maintain coordination topology.
+kind: "boundary"
+rule: |
+  No feature adds dependency enforcement between tensions, ownership
+  permissions on gestures, resource allocation, or coordination matrices.
+  Blockers are recorded as reality updates, not as typed links.
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "boundary"
+  summary: "No dependency graphs, no permissions, no resource matrices"
+  source: "ai"
+  rationale: |
+    Adding managerial topology to werk would invert its character —
+    serving overseers instead of the practitioner doing the work.
+  verification_method: |
+    Manual review of any proposed cross-tension typed link or
+    permission feature.

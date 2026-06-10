@@ -1,0 +1,22 @@
+id: 38
+name: "Pitch"
+description: |
+  Navigation along the time axis (↑/↓). Up moves toward desire/future;
+  down moves toward reality/past. Movement within a single tension's
+  descended view — through the order of operations, across the frontier,
+  into the logbook. The primary axis.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Time-axis navigation (↑/↓) within a single tension's descended view"
+  source: "ai"
+  goals: |
+    - Move the cursor along order of operations and into the logbook
+    - Never mutate; this is traversal, not action
+  rationale: |
+    The vertical axis carries one meaning (now → aimed-at future); pitch
+    is movement along that meaning.
+parents:
+  - id: 2
+    role: axis

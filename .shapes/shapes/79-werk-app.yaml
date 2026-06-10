@@ -1,0 +1,27 @@
+id: 79
+name: "werk-app"
+description: |
+  Tauri desktop wrapper. Generated schemas committed and regenerated
+  after dependency passes. Calls into werk-core via Tauri commands.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Tauri app crate; generated schemas committed"
+  source: "ai"
+  goals: |
+    - Wrap werk-core in Tauri commands
+    - Keep generated schemas committed and regenerated after deps bumps
+  rationale: |
+    Desktop deployment is an interface choice; the wrapper crate should
+    stay thin around the core.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-app
+        metadata:
+          summary: Tauri crate
+    role: primary

@@ -1,0 +1,25 @@
+id: 17
+name: "Short Code Addressing"
+description: |
+  The user-facing identifier for a tension (#42). An auto-assigned
+  sequential integer used in every CLI interaction instead of the internal
+  ULID. The default addressing scheme across surfaces.
+profile: 1
+status: proposed
+intent:
+  kind: "interface"
+  summary: "#N as user-facing tension identifier; ULIDs reserved for internal use"
+  source: "ai"
+  goals: |
+    - Make tensions trivially typeable and memorable
+    - Keep ULIDs out of the human surface
+    - Stay stable across renames and reorders
+  rationale: |
+    Operative practice depends on cheap reference. ULIDs are not a human
+    surface; short codes are the right name for tensions in conversation.
+parents:
+  - id: 1
+    role: identity
+children:
+  - shape: 18
+    role: extended

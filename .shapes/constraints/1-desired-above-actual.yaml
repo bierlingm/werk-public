@@ -1,0 +1,28 @@
+id: 1
+name: "Desired Above Actual"
+description: |
+  The one spatial law. Desired outcome above current reality. Absolute,
+  surviving every width, depth, and mode of the instrument. No composition
+  that shows both desire and reality may place reality above desire.
+kind: "invariant"
+rule: |
+  In every rendering (TUI, Web, Desktop, printed output) that shows both
+  desire and reality of a tension, desire is positioned vertically above
+  reality. There is no breakpoint, mode, or layout in which this inverts.
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Desire above reality, always, in every surface"
+  source: "ai"
+  rationale: |
+    This is the single invariant from which all other spatial and temporal
+    organization derives. Inverting it collapses the instrument's vertical
+    grammar.
+  impact_if_violated: |
+    Practitioners lose the embodied sense of "now → aimed-at future." Every
+    downstream metaphor (frontier, envelope, logbook below reality) breaks.
+  verification_method: |
+    Manual review of every view that renders both poles; supported by
+    Quint invariants in specs/.

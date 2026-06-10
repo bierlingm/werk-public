@@ -1,0 +1,34 @@
+id: 18
+name: "fsqlite MVCC Concurrent Writers"
+description: |
+  The database uses fsqlite with MVCC concurrent writers enabled
+  (`PRAGMA fsqlite.concurrent_mode=ON`). Multiple processes can safely
+  write simultaneously — conflicts are detected at the page level and
+  retried with exponential backoff. The old advisory file lock has been
+  removed and must not return.
+kind: "invariant"
+rule: |
+  All store-opening paths set `PRAGMA fsqlite.concurrent_mode=ON` and
+  rely on MVCC for concurrent writers. No advisory file lock,
+  process-singleton check, or write-serializing mutex is added at the
+  store layer.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Concurrent MVCC writers; no advisory locking"
+  source: "ai"
+  rationale: |
+    The TUI, CLI, MCP, web, and desktop surfaces all open the same store;
+    advisory locking caused outages and is permanently retired.
+  verification_method: |
+    Code review of store initialization; concurrency tests in
+    `specs/concurrency.qnt`.
+realization:
+  - bindings:
+      - scheme: path
+        value: specs/concurrency.qnt
+        metadata:
+          summary: Quint two-writer MVCC model
+    role: primary

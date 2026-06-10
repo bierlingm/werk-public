@@ -1,0 +1,24 @@
+id: 58
+name: "Update Reality"
+description: |
+  Record what is now true — a narrative beat that compresses complex
+  experience into a state update. One of the most important gestures:
+  it is where the user grounds the instrument in what's actually
+  happening. The quality of this compression directly affects every
+  downstream interpretation.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Reality compression: ground truth narrative beat; triggers epoch candidate"
+  source: "ai"
+  goals: |
+    - Surface the gesture prominently (informally "SITREP")
+    - Trigger candidate epoch boundary
+    - Preserve the trace of reality updates as diagnostic shape
+  rationale: |
+    Honesty about reality is the practice; everything the instrument
+    computes downstream depends on it.
+parents:
+  - id: 3
+    role: gesture

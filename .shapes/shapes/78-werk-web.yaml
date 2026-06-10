@@ -1,0 +1,27 @@
+id: 78
+name: "werk-web"
+description: |
+  Web crate. Axum server at localhost:3749 serving an HTML frontend and
+  REST API over werk-core. Not WASM.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Axum HTTP server + HTML frontend; not WASM"
+  source: "ai"
+  goals: |
+    - Serve gestures as REST + HTML
+    - Keep route shapes aligned with MCP semantics
+  rationale: |
+    A browser surface broadens the audience; staying server-rendered
+    avoids a WASM build that the practice does not require.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-web
+        metadata:
+          summary: Web crate
+    role: primary

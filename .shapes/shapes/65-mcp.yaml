@@ -1,0 +1,31 @@
+id: 65
+name: "MCP"
+description: |
+  Protocol surface for AI agents. Stdio transport, ~35 typed tools, direct
+  library calls. The same gestures, mutations, and facts as TUI/CLI —
+  served through a protocol that agents already speak.
+profile: 1
+status: proposed
+intent:
+  kind: "interface"
+  summary: "MCP protocol surface exposing every gesture as a typed tool"
+  source: "ai"
+  goals: |
+    - Expose every gesture and every readable state as a typed MCP tool
+    - Treat agent mutations as sessionless gestures
+    - Carry pathway palettes as `signals` arrays for agent consumption
+  rationale: |
+    Agents are first-class participants; the protocol surface keeps them
+    operating in the same vocabulary as humans.
+parents:
+  - id: 1
+    role: interface
+constraints:
+  - 12
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-mcp/src
+        metadata:
+          summary: MCP tool definitions wrapping werk-core
+    role: primary

@@ -1,0 +1,27 @@
+id: 77
+name: "werk-mcp"
+description: |
+  MCP crate. Exposes ~35 typed MCP tools over stdio, each delegating to
+  werk-core. Carries `signals` arrays for pathway palettes.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "MCP crate exposing every gesture as a typed tool over stdio"
+  source: "ai"
+  goals: |
+    - One MCP tool per gesture and per read surface
+    - Carry pathway palettes as signals arrays for agent decisions
+  rationale: |
+    A typed protocol surface is how agents stay first-class without
+    inventing their own dialect.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-mcp
+        metadata:
+          summary: MCP crate
+    role: primary

@@ -1,0 +1,23 @@
+id: 25
+name: "Critical Path"
+description: |
+  A child whose deadline crowds the parent's deadline — the bottleneck in
+  the theory of closure. Recursive: if a critical-path step has children,
+  their critical-path children are also on the critical path.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Layer-2 signal: child crowds parent deadline; recursive through the tree"
+  source: "ai"
+  goals: |
+    - Identify the bottleneck per parent, recursively
+    - Render the chain coherently across nesting levels
+  rationale: |
+    Without naming the critical path, the parent's deadline is illegible —
+    the user cannot see which child controls whether they make it.
+parents:
+  - id: 4
+    role: signal
+constraints:
+  - 4

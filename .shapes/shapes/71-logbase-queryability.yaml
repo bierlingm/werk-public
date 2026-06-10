@@ -1,0 +1,30 @@
+id: 71
+name: "Logbase Queryability"
+description: |
+  The logbook is not merely scrollable — it should be queryable as
+  structure. Semantic search across epochs, filter by topic/term/tension,
+  cross-epoch pattern analysis, decision-chain reconstruction. Geological
+  strata as queryable history.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Queryable epoch history: semantic search, filters, decision chains"
+  source: "ai"
+  goals: |
+    - Provide CLI/MCP query surface over epochs (`werk query_logbase`)
+    - Support deep addressing (#42~e3) as a query input
+    - Allow agents to read structural history as a resource
+  rationale: |
+    A logbook only becomes structural if it can be queried; otherwise it
+    stays a journal that decays into noise.
+parents:
+  - id: 12
+    role: query-layer
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-core/src
+        metadata:
+          summary: Logbase query surface across the core crate
+    role: primary

@@ -1,0 +1,25 @@
+id: 35
+name: "Layer 3 — Practice-Layer Analysis"
+description: |
+  Uses instrument-originated thresholds or extrapolation models: trajectory
+  classification, risk flags, gap projections, time-to-resolution estimates.
+  Not asserted as instrument output. Available through analytical surfaces
+  (`trajectory`, ground mode) for study and debrief — never on the standard
+  rendering paths.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Threshold/extrapolation-based analysis; analytical surfaces only"
+  source: "ai"
+  goals: |
+    - Keep this layer behind the analytical surfaces (ground mode, trajectory)
+    - Never leak into hook payloads or standard renderings
+  rationale: |
+    The Instrument's Boundary forbids the instrument from asserting these
+    as facts; isolating them to analytical surfaces preserves the boundary.
+parents:
+  - id: 34
+    role: extrapolation-layer
+constraints:
+  - 7

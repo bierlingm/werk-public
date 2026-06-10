@@ -1,0 +1,26 @@
+id: 34
+name: "Layer 2 — Structural Signals"
+description: |
+  Relational inferences from user-supplied structural relationships:
+  containment violation, sequencing pressure, critical path, horizon drift.
+  Surfaced by exception in the same surfaces as Layer 1 facts.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Relational inferences from user data; surfaced by exception"
+  source: "ai"
+  goals: |
+    - Compute relational signals at the data layer (independent of UI surface)
+    - Suppress when not actionable; expand into pathway palettes when forks emerge
+  rationale: |
+    Layer 2 exists because Layer 1 alone is too quiet — the user needs the
+    structural inference, just not as a constant alarm.
+parents:
+  - id: 33
+    role: derived-layer
+children:
+  - shape: 35
+    role: extrapolation-layer
+constraints:
+  - 4

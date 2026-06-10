@@ -1,0 +1,36 @@
+id: 64
+name: "CLI"
+description: |
+  Every operative gesture available as a command. Human-readable text
+  output, structured JSON on request. Sessionless gestures. Five reading
+  commands (show, list, tree, stats, log). Non-interactive by default.
+  Deep addressing supported for sub-resources.
+profile: 1
+status: proposed
+intent:
+  kind: "interface"
+  summary: "Sessionless command surface mirroring every operative gesture"
+  source: "ai"
+  goals: |
+    - Mirror every gesture as a command with `--json` everywhere
+    - Stay non-interactive by default (no stdin block, no $EDITOR)
+    - Support `--dry-run` on every destructive command
+    - Group `--help` by framework (Structure/Action/Time/Framing/System)
+  rationale: |
+    Agents and scripts need a sessionless, structured surface that is the
+    same shape as the TUI's gestures.
+parents:
+  - id: 1
+    role: interface
+constraints:
+  - 12
+  - 13
+  - 14
+  - 15
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-cli/src
+        metadata:
+          summary: Command implementations + JSON output
+    role: primary

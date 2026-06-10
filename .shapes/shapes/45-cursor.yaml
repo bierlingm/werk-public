@@ -1,0 +1,21 @@
+id: 45
+name: "Cursor"
+description: |
+  The user's focus point — where attention and selection currently sit.
+  Independent of frontier (fact) and envelope (zone). Can sit inside the
+  envelope, above it, below it, or in the survey view.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Focus point; independent of frontier and envelope"
+  source: "ai"
+  goals: |
+    - Keep cursor independent of envelope position
+    - Carry across yaw transitions (deck↔survey)
+  rationale: |
+    The user's attention can wander while the frontier and envelope hold
+    their structural meaning; the cursor models that wandering.
+parents:
+  - id: 2
+    role: spatial-concept

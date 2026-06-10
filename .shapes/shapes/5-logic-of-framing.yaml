@@ -1,0 +1,31 @@
+id: 5
+name: "Logic of Framing"
+description: |
+  How context determines what is visible, what is actionable, and what is
+  signaled at any given moment. Owns envelope extent rules, zoom density,
+  pathway palettes, and the relationship between state and available gestures.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "What is visible/actionable given the current state, view, and signals"
+  source: "ai"
+  goals: |
+    - Compute envelope extent dynamically from decision load
+    - Map state → available gestures (the transition table)
+    - Surface pathway palettes only when a gesture produces a structural fork
+    - Stage drafted multi-step restructurings asynchronously when needed
+  rationale: |
+    Signal by exception requires a framing logic that decides what to suppress.
+    Without it, the instrument becomes a dashboard that competes for attention
+    instead of a structure that supports it.
+parents:
+  - id: 1
+    role: framework
+children:
+  - shape: 36
+    role: decision-fork
+  - shape: 37
+    role: async-staging
+constraints:
+  - 4

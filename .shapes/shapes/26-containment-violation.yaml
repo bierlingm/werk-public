@@ -1,0 +1,23 @@
+id: 26
+name: "Containment Violation"
+description: |
+  A child's deadline exceeds the parent's deadline. The instrument offers
+  a pathway palette: keep as-is, clip to parent, promote to sibling,
+  extend parent.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Layer-2 signal: child deadline exceeds parent; triggers pathway palette"
+  source: "ai"
+  goals: |
+    - Detect every containment violation at the data layer
+    - Offer a coherent palette of structural responses
+  rationale: |
+    Containment violations are a structural fact the user should not have
+    to hunt for; a palette keeps the decision in-band.
+parents:
+  - id: 4
+    role: signal
+constraints:
+  - 4

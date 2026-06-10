@@ -1,0 +1,22 @@
+id: 41
+name: "Zoom"
+description: |
+  Density axis (Enter / SHIFT+Enter). Enter zooms in (focus — higher
+  density, action-ready, configuration options, detail). SHIFT+Enter zooms
+  out (orient — wider context, peripheral awareness). In the survey view,
+  SHIFT+Enter widens the temporal frame. The fourth navigational axis.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Focal-length axis (focus/normal/orient); not positional"
+  source: "ai"
+  goals: |
+    - Provide three discrete density levels (focus / normal / orient)
+    - Compose with frame controls (`[`/`]`) in survey view
+  rationale: |
+    Position alone cannot express the difference between "act here now"
+    and "see this in context"; zoom does.
+parents:
+  - id: 2
+    role: axis

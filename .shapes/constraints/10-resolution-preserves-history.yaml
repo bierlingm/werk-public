@@ -1,0 +1,23 @@
+id: 10
+name: "Resolution Preserves History"
+description: |
+  Resolving a step does not delete it. It transforms it across the
+  frontier of action from remaining theory into accomplished trace.
+kind: "invariant"
+rule: |
+  No code path deletes a resolved tension or its mutation/epoch records.
+  Resolution flips lifecycle state and records timestamps; storage rows
+  remain queryable.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Resolve transforms; never deletes"
+  source: "ai"
+  rationale: |
+    Deleting on resolution erases the trace that makes the logbook
+    structurally legible and prevents reading the shape of progress.
+  verification_method: |
+    Code review of resolve gesture paths; integration test that a resolved
+    tension remains queryable in the logbook.

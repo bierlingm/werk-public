@@ -1,0 +1,26 @@
+id: 15
+name: "Session"
+description: |
+  The span from opening the instrument to closing it. The atomic unit of
+  engagement. Process-scoped: each TUI instance manages its own session.
+  CLI commands and agent mutations are sessionless (session_id = NULL).
+  Sessions record gestures and timestamps; future work will capture
+  navigation paths, dwell times, and views.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Process-scoped engagement span carrying gestures; sessionless outside TUI"
+  source: "ai"
+  goals: |
+    - Bind a sequence of gestures to the user inhabiting the instrument
+    - Stay sessionless for CLI and agent mutations (they aren't inhabiting)
+    - Support takeoff (orientation on open) and landing (compression on close)
+  rationale: |
+    A session represents inhabiting, not merely changing data. Treating
+    every CLI invocation as a session collapses an important distinction.
+parents:
+  - id: 13
+    role: enclosing-context
+constraints:
+  - 12

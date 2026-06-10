@@ -1,0 +1,23 @@
+id: 5
+name: "Locality of Signal"
+description: |
+  Meaningful signal propagates one level (self, parent, direct children),
+  not globally. Beyond that neighborhood, inference is weaker.
+kind: "invariant"
+rule: |
+  A mutation produces signal relevant to the tension itself, its parent,
+  and its direct children. Signal beyond this neighborhood is rendered
+  with reduced confidence (or not rendered as signal at all).
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Signal propagates one level only; greater distance is weaker inference"
+  source: "ai"
+  rationale: |
+    Global signals destroy the local reasoning surface and overwhelm the
+    user with structurally distant noise.
+  verification_method: |
+    Manual review of signal computation paths; Quint invariants on the
+    forest module.

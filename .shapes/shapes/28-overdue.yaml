@@ -1,0 +1,20 @@
+id: 28
+name: "Overdue"
+description: |
+  Deadline passed, step unresolved. A fact, not an inference. Rendered as
+  a fact, surfaced in the operating envelope.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Layer-1 fact: deadline passed and unresolved"
+  source: "ai"
+  goals: |
+    - Render as a fact without editorializing
+    - Surface in the operating envelope above the next step
+  rationale: |
+    Overdue is the cleanest fact the instrument computes; treating it as a
+    signal (suppressible) would soften the reality-facing posture.
+parents:
+  - id: 4
+    role: fact

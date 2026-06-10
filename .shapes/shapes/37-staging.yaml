@@ -1,0 +1,23 @@
+id: 37
+name: "Staging"
+description: |
+  Asynchronous draft mutations composed in advance (by human or agent),
+  held in a pending state, reviewable and confirmable/rejectable
+  independently. For deliberate multi-step restructuring or agent-proposed
+  changes held for review. Distinct from pathway palettes (synchronous).
+  Aspirational — not yet implemented.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Async pending mutation drafts; review/confirm/reject independently (future)"
+  source: "ai"
+  goals: |
+    - Allow multi-step restructurings to be composed before being applied
+    - Give agent-proposed changes a review surface that does not block work
+  rationale: |
+    Operative discipline benefits from being able to look at a proposed
+    restructuring before committing — staging is the right place for that.
+parents:
+  - id: 5
+    role: async-staging

@@ -1,0 +1,23 @@
+id: 23
+name: "Urgency"
+description: |
+  Elapsed fraction of the deadline window (or implied window). 0.0 = just
+  entered the window; 1.0 = at deadline; >1.0 = overdue. A Layer-1 fact
+  anchored to user-set deadline.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Layer-1 fact: elapsed fraction of the deadline window"
+  source: "ai"
+  goals: |
+    - Provide a unitless 0..>1 measure of temporal pressure
+    - Anchor strictly to user-set primitives (no instrument-originated thresholds)
+  rationale: |
+    A single, anchored scalar lets the UI render pressure consistently
+    without baking a "what counts as urgent" assertion into the instrument.
+parents:
+  - id: 4
+    role: computed
+constraints:
+  - 3

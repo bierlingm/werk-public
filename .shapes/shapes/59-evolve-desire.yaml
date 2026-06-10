@@ -1,0 +1,21 @@
+id: 59
+name: "Evolve Desire"
+description: |
+  Record how the aim has changed — another narrative beat, this one
+  updating the trajectory. Desire evolves through contact with action and
+  reality; the gesture lets that evolution be recorded.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Trajectory update: desire transforms through contact; triggers epoch candidate"
+  source: "ai"
+  goals: |
+    - Allow desire to evolve without resetting the tension
+    - Trigger candidate epoch boundary
+  rationale: |
+    Desire is trajectory, not fixed target; the gesture must accept that
+    revision without penalty.
+parents:
+  - id: 3
+    role: gesture

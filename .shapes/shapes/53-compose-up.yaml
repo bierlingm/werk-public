@@ -1,0 +1,21 @@
+id: 53
+name: "Compose Up"
+description: |
+  Create a parent for one or more existing tensions — the inverse of
+  decomposing. Reveals implicit coherence between tensions that were
+  already operating in relationship.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Inverse of decompose: create a parent for existing tensions"
+  source: "ai"
+  goals: |
+    - Provide a structural move for recognizing implicit coherence
+    - Work both at root level and inside descended views
+  rationale: |
+    Practitioners often discover that several tensions are facets of one
+    larger commitment; compose-up gives that discovery a structural form.
+parents:
+  - id: 3
+    role: gesture

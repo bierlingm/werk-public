@@ -1,0 +1,27 @@
+id: 7
+name: "Delta"
+description: |
+  A tension together with its theory of closure at a specific point in time.
+  Deltas are versioned; when desire transforms or reality shifts significantly,
+  a new delta is generated. The progression of deltas across a tension is the
+  log.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Versioned snapshot of (desire, reality, theory) for a single tension at a moment"
+  source: "ai"
+  goals: |
+    - Make versioning of directed-action state first-class
+    - Allow comparison across deltas to read the shape of progress
+    - Anchor phase transitions to delta boundaries
+  rationale: |
+    Without versioning, the user cannot see *how* their situation evolved,
+    only its current state. Deltas turn the live structure into a temporally
+    legible artifact.
+parents:
+  - id: 6
+    role: versioning
+children:
+  - shape: 9
+    role: snapshot

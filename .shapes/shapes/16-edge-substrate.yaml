@@ -1,0 +1,32 @@
+id: 16
+name: "Edge Substrate"
+description: |
+  All structural relationships (parent–child, split provenance, merge
+  provenance) live as typed directed edges in the `edges` table, loaded
+  into a FNX DiGraph with edge attributes. The legacy `parent_id` column
+  is maintained for backward compat, but edges are the source of truth.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Typed directed edges as source of truth for all structural relationships"
+  source: "ai"
+  goals: |
+    - Express parent-child and provenance uniformly as typed edges
+    - Preserve forks and converges (split_from, merged_into) without losing lineage
+    - Enable graph-algorithmic queries via DiGraph loading
+  rationale: |
+    Provenance and hierarchy share a graph nature; modelling them
+    separately fragments queries. One typed-edge substrate is simpler.
+parents:
+  - id: 1
+    role: substrate
+constraints:
+  - 11
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-core/src/edge.rs
+        metadata:
+          summary: Edge types, storage, DiGraph loader
+    role: primary

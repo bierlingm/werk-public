@@ -1,0 +1,23 @@
+id: 62
+name: "Split"
+description: |
+  Divide a tension into two or more tensions when distinct concerns are
+  recognized within it. A phase transition that changes the identity
+  topology of the structure. Provenance is tracked — the new tensions
+  carry `split_from` edges back to the original.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Divide one tension into several; preserves shared pre-split provenance"
+  source: "ai"
+  goals: |
+    - Preserve pre-split history as shared provenance
+    - Record split as a phase transition crossing tension boundaries
+    - Support `--dry-run` preview
+  rationale: |
+    Recognizing distinct concerns inside one tension is operative
+    discipline; the gesture must keep the discovered structure honest.
+parents:
+  - id: 3
+    role: gesture

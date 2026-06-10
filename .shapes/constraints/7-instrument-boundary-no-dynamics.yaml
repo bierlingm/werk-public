@@ -1,0 +1,25 @@
+id: 7
+name: "Instrument Boundary — No Dynamics"
+description: |
+  The instrument computes facts and signals from data it holds. It does
+  *not* compute dynamics (phase, tendency, oscillation, conflict, neglect,
+  compensating strategy). Those require life context the instrument does
+  not capture and belong to the practice.
+kind: "boundary"
+rule: |
+  No interface surface asserts an interpretive dynamic as instrument
+  output. Layer-3 practice analysis is permitted only in explicitly
+  framed analytical surfaces (ground mode, trajectory command).
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "boundary"
+  summary: "Facts and signals yes; interpretive dynamics no — those belong to the practice"
+  source: "ai"
+  rationale: |
+    Interpretive assertions from a tool erode the practitioner's own
+    capacity to read the structure.
+  verification_method: |
+    Manual review of every new computed output; rendered surface audit
+    per CLAUDE.md output taxonomy.

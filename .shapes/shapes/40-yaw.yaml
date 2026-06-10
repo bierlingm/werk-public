@@ -1,0 +1,21 @@
+id: 40
+name: "Yaw"
+description: |
+  Orientation toggle (Tab) between descended view (depth into one tension)
+  and survey view (breadth across all tensions at a temporal frame).
+  Binary; context-carrying — selection travels across the transition.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Tab toggle between deck/survey; carries selection across the transposition"
+  source: "ai"
+  goals: |
+    - Carry the current selection across the deck↔survey transition
+    - Treat as a change of orientation, not of position
+  rationale: |
+    Yaw is the Napoleonic field-survey move — turning the head, not
+    walking somewhere new.
+parents:
+  - id: 2
+    role: axis

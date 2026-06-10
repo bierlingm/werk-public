@@ -1,0 +1,29 @@
+id: 3
+name: "Standard of Measurement"
+description: |
+  Every computation, signal, or relational inference the instrument
+  produces must be anchored to a standard of measurement the user
+  explicitly provides. The instrument does not originate standards of its
+  own.
+kind: "invariant"
+rule: |
+  No instrument output (fact, signal, derived state) may be computed from
+  a threshold, default, or reference value that the user did not supply.
+  A tension with no deadline has no urgency; a tension with no order has
+  no sequencing pressure; a tension with no articulated desire has no gap.
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Outputs are always anchored to user-supplied standards"
+  source: "ai"
+  rationale: |
+    This is the epistemological boundary of the instrument. Without it,
+    the instrument starts asserting opaque judgments from unstated
+    premises, breaking the practice's reality-facing posture.
+  impact_if_violated: |
+    The instrument becomes a recommender, not a structure. Trust degrades.
+  verification_method: |
+    Review of every computation in temporal.rs and projection.rs; Quint
+    invariants where applicable.

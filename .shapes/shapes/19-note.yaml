@@ -1,0 +1,23 @@
+id: 19
+name: "Note"
+description: |
+  An atomic unit of articulated observation within the instrument.
+  Simultaneously: to notice (perception), to record (compression), and a
+  unit of performance (musical). A first-class operative gesture, not a
+  secondary annotation.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "First-class observation attached to a tension; perception/compression/performance unit"
+  source: "ai"
+  goals: |
+    - Make noticing a recordable gesture (not just text in a description)
+    - Address notes deeply (#42.n3)
+    - Carry into the logbook as part of the structural record
+  rationale: |
+    Treating notes as second-class loses the structural significance of
+    noticing. Notes are how the user's awareness shows up in the record.
+parents:
+  - id: 6
+    role: artifact

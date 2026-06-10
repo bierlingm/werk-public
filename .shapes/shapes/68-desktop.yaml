@@ -1,0 +1,27 @@
+id: 68
+name: "Desktop"
+description: |
+  Tauri app (werk-app). Same gestures, native window. Generated Tauri
+  schemas are committed and regenerated after dependency passes.
+profile: 1
+status: proposed
+intent:
+  kind: "interface"
+  summary: "Tauri desktop wrapper over the same gestures and facts"
+  source: "ai"
+  goals: |
+    - Provide a desktop window experience without re-implementing semantics
+    - Keep Tauri schemas in sync with the Rust API
+  rationale: |
+    Desktop deployment serves practitioners who want werk visible without
+    living in a terminal.
+parents:
+  - id: 1
+    role: interface
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-app
+        metadata:
+          summary: Tauri app shell + frontend bindings
+    role: primary

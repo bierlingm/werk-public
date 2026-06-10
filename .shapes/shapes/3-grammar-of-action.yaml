@@ -1,0 +1,54 @@
+id: 3
+name: "Grammar of Action"
+description: |
+  How operative gestures compose into meaningful wholes, what is valid in
+  what state, and the state machine governing transitions between them.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Gesture vocabulary, state machine (NORMAL/INPUT/FOCUSED/ORIENTED/PATHWAY), per-state bindings"
+  source: "ai"
+  goals: |
+    - Define gesture primitives as atomic units of meaningful change
+    - Group mutations under a single gesture_id for undo/history/interpretation
+    - Surface pathway palettes as in-band decision forks (not modal interruptions)
+    - Treat navigation as implicit confirmation where appropriate
+  rationale: |
+    In an operative tradition technique manifests through gesture. Treating
+    the gesture (not the mutation) as the unit of change makes undo, history,
+    and pattern reading structurally coherent.
+parents:
+  - id: 1
+    role: framework
+children:
+  - shape: 13
+    role: unit-of-change
+  - shape: 51
+    role: gesture
+  - shape: 52
+    role: gesture
+  - shape: 53
+    role: gesture
+  - shape: 54
+    role: gesture
+  - shape: 55
+    role: gesture
+  - shape: 56
+    role: gesture
+  - shape: 57
+    role: gesture
+  - shape: 58
+    role: gesture
+  - shape: 59
+    role: gesture
+  - shape: 60
+    role: gesture
+  - shape: 61
+    role: gesture
+  - shape: 62
+    role: gesture
+  - shape: 63
+    role: gesture
+constraints:
+  - 6

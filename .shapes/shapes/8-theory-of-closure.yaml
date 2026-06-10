@@ -1,0 +1,23 @@
+id: 8
+name: "Theory of Closure"
+description: |
+  The composed set of action steps bridging from current reality to desired
+  outcome. A conjecture about how to cross the gap. Children of a tension
+  *are* its theory of closure — they may be wrong and may need replacement.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Children-as-conjecture: each descended view is a reasoning surface, not a list"
+  source: "ai"
+  goals: |
+    - Treat the descended view as a reasoning surface ("does this theory still hold?")
+    - Allow positioned and held steps to coexist as committed vs candidate
+    - Inherit reality from parent for action-step children with no independent reality
+  rationale: |
+    Sub-items in most tools are inert organizational furniture. Treating
+    them as the user's *theory* makes review and revision the default
+    posture instead of an exception.
+parents:
+  - id: 6
+    role: composition

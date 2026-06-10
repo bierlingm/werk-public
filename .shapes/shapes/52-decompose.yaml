@@ -1,0 +1,20 @@
+id: 52
+name: "Decompose"
+description: |
+  Create action steps as theory of closure — creating down. Children
+  carry the parent's reality if no independent reality is supplied.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Create child action steps as the parent's theory of closure"
+  source: "ai"
+  goals: |
+    - Make creating-down the dominant operative direction
+    - Allow children to inherit reality from the parent
+  rationale: |
+    Theory of closure is built by decomposition; the gesture must be cheap
+    enough to do honestly.
+parents:
+  - id: 3
+    role: gesture

@@ -1,0 +1,33 @@
+id: 72
+name: "Quint Specifications"
+description: |
+  Executable specs of the sacred core in `specs/`. Modules: `types.qnt`
+  (domain types), `tension.qnt` (lifecycle state machine), `forest.qnt`
+  (graph/tree invariants), `temporal.qnt` (urgency, containment,
+  sequencing), `gestures.qnt` (atomicity, split/merge), `concurrency.qnt`
+  (MVCC two-writer model), `werk.qnt` (composition + step relation).
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Executable specs of the sacred core; specs update before Rust changes"
+  source: "ai"
+  goals: |
+    - Maintain executable invariants for the sacred core
+    - Update specs before changing the Rust data model or invariants
+    - Verify systemInvariant + strongInvariant routinely
+  rationale: |
+    Sacred core changes are easy to drift on; executable specs catch the
+    drift before code lands.
+parents:
+  - id: 1
+    role: assurance
+constraints:
+  - 16
+realization:
+  - bindings:
+      - scheme: path
+        value: specs
+        metadata:
+          summary: Quint modules and main composition
+    role: primary

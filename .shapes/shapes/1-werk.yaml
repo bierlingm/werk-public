@@ -1,0 +1,99 @@
+id: 1
+name: "Werk"
+description: |
+  An operative instrument for structural dynamics practice. Holds tensions
+  (desire–reality pairs) in a tree, surfaces honest facts and structural
+  signals from user-supplied standards, and serves the same gestures across
+  TUI, CLI, MCP, Web, and Desktop. Not a task manager — a structure the
+  practitioner inhabits to keep directed action coherent.
+profile: 1
+status: proposed
+intent:
+  kind: "system"
+  summary: "Operative instrument for holding tensions and surfacing structural facts/signals"
+  source: "ai"
+  goals: |
+    - Hold the user's directed energy as structural tensions with desire above reality
+    - Surface honest facts (urgency, gap, overdue) and exception-only signals
+    - Expose every operative gesture across TUI/CLI/MCP/Web/Desktop with identical semantics
+    - Preserve provenance: gestures, sessions, epochs, splits, merges all queryable
+    - Remain operative (closing gaps), not managerial (coordinating dependencies)
+  rationale: |
+    Structural dynamics practice (Fritz/Catton) requires a thermodynamically
+    advantageous structure that reduces the energy of maintaining directed
+    action across multiple evolving tensions. Existing task tools manage
+    coordination topology; werk serves the practitioner doing the work.
+  non_goals: |
+    - Dependency enforcement between tensions
+    - Permission/ownership topology
+    - Computing interpretive dynamics (phase, oscillation, neglect) — those belong to the practice
+    - Agent orchestration
+children:
+  - shape: 2
+    role: framework
+  - shape: 3
+    role: framework
+  - shape: 4
+    role: framework
+  - shape: 5
+    role: framework
+  - shape: 6
+    role: structural-unit
+  - shape: 16
+    role: substrate
+  - shape: 17
+    role: identity
+  - shape: 33
+    role: output-layer
+  - shape: 64
+    role: interface
+  - shape: 65
+    role: interface
+  - shape: 66
+    role: interface
+  - shape: 67
+    role: interface
+  - shape: 68
+    role: interface
+  - shape: 69
+    role: substrate
+  - shape: 70
+    role: substrate
+  - shape: 72
+    role: assurance
+  - shape: 73
+    role: assurance
+  - shape: 74
+    role: crate
+  - shape: 75
+    role: crate
+  - shape: 76
+    role: crate
+  - shape: 77
+    role: crate
+  - shape: 78
+    role: crate
+  - shape: 79
+    role: crate
+  - shape: 80
+    role: crate
+  - shape: 81
+    role: crate
+constraints:
+  - 1
+  - 3
+  - 4
+  - 5
+  - 7
+  - 8
+realization:
+  - bindings:
+      - scheme: path
+        value: designs/werk-conceptual-foundation.md
+        metadata:
+          summary: Authoritative conceptual foundation — sacred core, frameworks, vocabulary
+      - scheme: path
+        value: CLAUDE.md
+        metadata:
+          summary: Working agreements for agents and humans editing the instrument
+    role: primary

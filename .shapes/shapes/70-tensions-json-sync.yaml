@@ -1,0 +1,33 @@
+id: 70
+name: "tensions.json Sync"
+description: |
+  A committed JSON projection of the current tension tree. Flushed
+  automatically by the pre-commit hook so version control carries the
+  structural state alongside the code that interprets it.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Committed JSON projection of the tree; flushed by pre-commit hook"
+  source: "ai"
+  goals: |
+    - Keep the structural state visible in git
+    - Auto-flush via `.githooks/pre-commit`
+    - Update README projection alongside
+  rationale: |
+    Sharing structure across machines and PRs needs a textual artifact
+    git can diff and review.
+parents:
+  - id: 1
+    role: substrate
+realization:
+  - bindings:
+      - scheme: path
+        value: tensions.json
+        metadata:
+          summary: Current projection
+      - scheme: path
+        value: .githooks
+        metadata:
+          summary: Hooks directory (core.hooksPath) that flushes tensions.json + README
+    role: primary

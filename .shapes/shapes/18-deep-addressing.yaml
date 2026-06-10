@@ -1,0 +1,22 @@
+id: 18
+name: "Deep Addressing"
+description: |
+  Extended addressing for sub-resources of a tension: `#42~e3` (epoch 3),
+  `#42.n3` (note 3), `#42@2026-03` (temporal lookup), `g:ULID` (gesture).
+  Used by `werk log` and the command palette.
+profile: 1
+status: proposed
+intent:
+  kind: "interface"
+  summary: "Suffixed/prefixed addressing for epochs, notes, temporal lookups, and gestures"
+  source: "ai"
+  goals: |
+    - Address sub-resources directly without separate query verbs
+    - Make pasteable references composable in scripts and chats
+    - Cover epochs, notes, temporal queries, and gestures uniformly
+  rationale: |
+    A single addressing convention reduces the surface area of the CLI and
+    makes references in notes and chats unambiguous.
+parents:
+  - id: 17
+    role: extended

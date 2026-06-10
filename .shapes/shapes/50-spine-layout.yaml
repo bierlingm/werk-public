@@ -1,0 +1,23 @@
+id: 50
+name: "Spine Layout"
+description: |
+  The left edge carries a temporal tree — deadline labels appearing once
+  per granularity level, with steps accumulating under their shared label
+  and finer precision indented below coarser. The right side carries
+  trace-facing annotations: resolution dates, overdue indicators, drift
+  facts. Left = plan-facing (intention), Right = trace-facing (fact).
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Left spine = plan/intention; right gutter = trace/fact"
+  source: "ai"
+  goals: |
+    - Make the deck view legible without per-row deadline noise
+    - Separate plan-facing from trace-facing annotations spatially
+  rationale: |
+    Mixing plan and trace annotations creates noise; a strict left/right
+    split lets the eye scan each independently.
+parents:
+  - id: 46
+    role: spine

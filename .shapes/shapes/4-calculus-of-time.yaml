@@ -1,0 +1,64 @@
+id: 4
+name: "Calculus of Time"
+description: |
+  How temporal quantities are set, computed, and converted into signals.
+  Built from two user-set primitives (deadline, order) plus six computed
+  properties and two recorded facts.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Two primitives, six computed, two recorded; three orientations (taxis/chronos/kairos)"
+  source: "ai"
+  goals: |
+    - Anchor all temporal computation to user-supplied primitives (no instrument-originated standards)
+    - Compute urgency, implied windows, sequencing pressure, critical path, containment, overdue
+    - Record actual vs reported resolution times for engagement-pattern data
+    - Coexist three orientations of time: taxis (order), chronos (calendar), kairos (readiness)
+  rationale: |
+    Time in the instrument cannot be one thing. The Standard of Measurement
+    forbids the instrument from originating temporal judgments; everything
+    must be relational from what the user committed.
+parents:
+  - id: 1
+    role: framework
+children:
+  - shape: 20
+    role: primitive
+  - shape: 21
+    role: primitive
+  - shape: 22
+    role: computed
+  - shape: 23
+    role: computed
+  - shape: 24
+    role: signal
+  - shape: 25
+    role: signal
+  - shape: 26
+    role: signal
+  - shape: 27
+    role: signal
+  - shape: 28
+    role: fact
+  - shape: 29
+    role: recorded
+  - shape: 30
+    role: orientation
+  - shape: 31
+    role: gesture
+  - shape: 32
+    role: gesture
+constraints:
+  - 3
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-core/src/temporal.rs
+        metadata:
+          summary: Layer 1 facts and Layer 2 signals computed from deadline + order
+      - scheme: path
+        value: werk-core/src/projection.rs
+        metadata:
+          summary: Layer 3 practice-layer analysis (trajectory, risk, projections)
+    role: primary

@@ -1,0 +1,41 @@
+id: 67
+name: "TUI"
+description: |
+  The primary experience. A session. The user inhabits the structure
+  through the operating envelope, deck view, survey view, and ground mode,
+  navigated along four axes (pitch/roll/yaw/zoom).
+profile: 1
+status: proposed
+intent:
+  kind: "interface"
+  summary: "Primary inhabited surface; session-scoped; envelope-centered"
+  source: "ai"
+  goals: |
+    - Land the user at the operating envelope on every open
+    - Manage one session per process; record gestures with session_id
+    - Render the spatial law (desire above reality) at every breakpoint
+  rationale: |
+    Operative practice is sustained engagement, not point queries; the
+    TUI is the surface that sustains that engagement.
+parents:
+  - id: 1
+    role: interface
+children:
+  - shape: 44
+    role: primary-zone
+  - shape: 46
+    role: view
+  - shape: 47
+    role: view
+  - shape: 49
+    role: view
+constraints:
+  - 1
+  - 4
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-tui/src
+        metadata:
+          summary: TUI views, state machine, key bindings
+    role: primary

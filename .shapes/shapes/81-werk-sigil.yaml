@@ -1,0 +1,28 @@
+id: 81
+name: "werk-sigil"
+description: |
+  Glyph and visual-language crate. Owns the diamond family (◇◆◈◉) and the
+  banked vocabulary (✦/✧, half-splits, ⟐, ◫). Provides shape semantics
+  used by TUI, Web, and Desktop.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Glyph and visual-language crate; diamond family + banked vocabulary"
+  source: "ai"
+  goals: |
+    - Centralize glyph choices so surfaces stay visually coherent
+    - Keep deadline glyph banked (Unicode-width issues across terminals)
+  rationale: |
+    Visual language is part of how the instrument communicates structure;
+    keeping it in one crate prevents inconsistent rendering across surfaces.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-sigil
+        metadata:
+          summary: Glyph crate
+    role: primary

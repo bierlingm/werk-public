@@ -1,0 +1,24 @@
+id: 11
+name: "Edges Are Source of Truth"
+description: |
+  All structural relationships (parent-child, split provenance, merge
+  provenance) are typed directed edges in the `edges` table. The
+  `parent_id` column is maintained for backward compat only; edges are
+  the source of truth for new relationships.
+kind: "invariant"
+rule: |
+  Any new relationship between tensions is written as a typed edge.
+  Reads that need full provenance use the edge substrate (DiGraph),
+  not the parent_id column.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Typed edges as source of truth; parent_id is legacy compat"
+  source: "ai"
+  rationale: |
+    Two parallel representations drift; one source of truth keeps
+    queries correct as features evolve.
+  verification_method: |
+    Code review on any new feature that adds relationships.

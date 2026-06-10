@@ -1,0 +1,28 @@
+id: 66
+name: "Web"
+description: |
+  Axum server at http://localhost:3749 serving an HTML frontend and a REST
+  API. Not a WASM app — `trunk` is explicitly not used. The web surface is
+  for browser access to the same gestures and facts.
+profile: 1
+status: proposed
+intent:
+  kind: "interface"
+  summary: "Local Axum server: HTML frontend + REST API; not WASM"
+  source: "ai"
+  goals: |
+    - Provide a browser surface that uses the same gestures as TUI/CLI
+    - Keep the REST API in lockstep with MCP semantics
+  rationale: |
+    A browser surface lowers the bar for casual use without forcing the
+    user into the TUI.
+parents:
+  - id: 1
+    role: interface
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-web/src
+        metadata:
+          summary: Axum routes + HTML templates
+    role: primary

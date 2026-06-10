@@ -1,0 +1,23 @@
+id: 4
+name: "Signal by Exception"
+description: |
+  The instrument's default state is silence. Signals surface only when
+  actionable and contextually relevant, and they appear in the place
+  they are about, not in a separate dashboard or alert surface.
+kind: "invariant"
+rule: |
+  No surface displays a signal when the tension is on track. Signals are
+  contextual, subtle, in-place, and disappear from view when resolved.
+  There is no global alert bar.
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Default silence; signals appear in place by exception"
+  source: "ai"
+  rationale: |
+    Constant signal becomes noise; the user stops reading it. Exception
+    surfacing preserves signal value.
+  verification_method: |
+    Manual review of any new badge, banner, or alert.

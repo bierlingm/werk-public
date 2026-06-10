@@ -1,0 +1,26 @@
+id: 33
+name: "Layer 1 — Structural Facts"
+description: |
+  Directly computed from user-supplied data with no instrument-originated
+  thresholds. The instrument's core output: urgency, overdue, gap
+  magnitude, mutation counts, gap trend, mean inter-mutation interval.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Direct computations on user-supplied data; always carried by every surface"
+  source: "ai"
+  goals: |
+    - Carry across every surface (show, context, hook payloads, TUI standard)
+    - Never include instrument-originated thresholds or extrapolation
+  rationale: |
+    The Standard of Measurement requires this layer to exist as the
+    instrument's honest factual surface.
+parents:
+  - id: 1
+    role: output-layer
+children:
+  - shape: 34
+    role: derived-layer
+constraints:
+  - 3

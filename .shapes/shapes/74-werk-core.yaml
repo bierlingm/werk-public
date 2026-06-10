@@ -1,0 +1,29 @@
+id: 74
+name: "werk-core"
+description: |
+  The core library. Owns the data model, edge substrate, fsqlite store
+  bindings, temporal calculus, projections, and the logbase. Every
+  interface surface (TUI, CLI, MCP, Web, Desktop) calls into this crate.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Core library: model, edges, store, temporal, projections, logbase"
+  source: "ai"
+  goals: |
+    - Centralize every gesture's mutation logic
+    - Compute Layer 1 facts and Layer 2 signals here (not in UI crates)
+    - Stay surface-agnostic; never depend on UI crates
+  rationale: |
+    Surface-independence depends on a single core; duplicating logic in
+    surfaces is how semantic drift starts.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-core
+        metadata:
+          summary: Core crate
+    role: primary

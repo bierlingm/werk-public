@@ -1,0 +1,23 @@
+id: 14
+name: "Non-Interactive Default"
+description: |
+  No CLI command blocks on stdin or opens `$EDITOR` without a TTY.
+  `stats --health --repair` accepts `--yes`. `reality` / `desire` require
+  an explicit value when no TTY is detected.
+kind: "requirement"
+rule: |
+  No command path issues a blocking read from stdin or an editor spawn
+  unless a TTY is attached. Otherwise the command errors with guidance
+  to pass an explicit value or flag.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "requirement"
+  summary: "Never block on stdin / $EDITOR when there is no TTY"
+  source: "ai"
+  rationale: |
+    Agents and CI invocations must never hang on a prompt; defaulting
+    to non-interactive keeps the CLI usable everywhere.
+  verification_method: |
+    Integration test running each mutating command without a TTY.

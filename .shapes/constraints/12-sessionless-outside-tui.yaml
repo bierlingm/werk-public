@@ -1,0 +1,22 @@
+id: 12
+name: "Sessionless Outside TUI"
+description: |
+  Sessions are process-scoped to the TUI. CLI commands and agent
+  mutations operate outside any session — their gestures are sessionless
+  (`session_id = NULL`).
+kind: "invariant"
+rule: |
+  Gestures originating from CLI or MCP carry session_id = NULL. Only the
+  TUI assigns a non-null session_id, and only one session per TUI process.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Only the TUI is a session; CLI and MCP are sessionless"
+  source: "ai"
+  rationale: |
+    A session represents the user inhabiting the instrument; treating
+    every command as a session collapses that meaningful distinction.
+  verification_method: |
+    Code review of gesture creation paths in werk-cli and werk-mcp.

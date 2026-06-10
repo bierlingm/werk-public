@@ -1,0 +1,23 @@
+id: 13
+name: "JSON on Every Command"
+description: |
+  Every CLI command supports `--json` for structured output. Agents
+  should always use this.
+kind: "requirement"
+rule: |
+  Every command implemented in werk-cli accepts `--json` and emits a
+  stable, documented JSON shape. Adding a new command without `--json`
+  is a defect.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "requirement"
+  summary: "Every CLI command must support --json"
+  source: "ai"
+  rationale: |
+    Agent-first ergonomics require a structured surface; ad-hoc text
+    output breaks every script and agent that calls werk.
+  verification_method: |
+    Integration test that iterates over command surface and verifies
+    --json is accepted.

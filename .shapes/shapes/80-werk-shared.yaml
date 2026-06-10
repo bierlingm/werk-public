@@ -1,0 +1,28 @@
+id: 80
+name: "werk-shared"
+description: |
+  Shared utility crate. Hosts cross-surface conventions: display_id_named,
+  format_timestamp, common parsers. Owned by no single surface; consumed
+  by all.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Cross-surface conventions and formatters"
+  source: "ai"
+  goals: |
+    - Centralize display conventions used by multiple surfaces
+    - Avoid each surface inventing its own formatter
+  rationale: |
+    Convergent surfaces need a shared crate or they diverge in details
+    that erode the feeling of one instrument.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-shared
+        metadata:
+          summary: Shared utilities
+    role: primary

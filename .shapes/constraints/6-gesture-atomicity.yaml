@@ -1,0 +1,31 @@
+id: 6
+name: "Gesture Atomicity"
+description: |
+  A gesture is the unit of meaningful change. Every mutation carries a
+  gesture_id; undo/history/interpretation operate on gestures, not on
+  individual mutations.
+kind: "invariant"
+rule: |
+  Every mutation row carries a non-null gesture_id. Undo undoes the whole
+  gesture's mutation set. CLI commands constitute exactly one gesture
+  each; batch operations group all their mutations under one gesture.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "invariant"
+  summary: "Mutations always belong to a gesture; undo operates on gestures"
+  source: "ai"
+  rationale: |
+    Without gesture grouping, history becomes mutation noise and undo
+    becomes a guess about user intent.
+  verification_method: |
+    Schema constraint on mutations.gesture_id (NOT NULL); Quint invariants
+    in gestures.qnt.
+realization:
+  - bindings:
+      - scheme: path
+        value: specs/gestures.qnt
+        metadata:
+          summary: Quint gesture-atomicity invariants
+    role: primary

@@ -1,0 +1,24 @@
+id: 73
+name: "UBS Hook"
+description: |
+  Ultimate Bug Scanner runs automatically on every file write/edit via
+  Claude Code hook. Critical findings are surfaced inline. `ubs --only=rust .`
+  runs a full project scan; `ubs --only=rust --diff .` runs against changed
+  files. All CRITICAL findings must be fixed before committing.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "Auto-scanner gating writes/edits; CRITICAL must be fixed before commit"
+  source: "ai"
+  goals: |
+    - Run on every edit; surface CRITICAL findings inline
+    - Block commits when CRITICAL findings remain
+  rationale: |
+    A live scanner catches regressions before they accumulate; a
+    post-hoc audit catches them after damage.
+parents:
+  - id: 1
+    role: assurance
+constraints:
+  - 17

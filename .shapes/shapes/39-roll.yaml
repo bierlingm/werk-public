@@ -1,0 +1,21 @@
+id: 39
+name: "Roll"
+description: |
+  Navigation along the structure axis (←/→). Right descends into a
+  selected step (opens its descended view as a new context). Left ascends
+  to the parent tension. Movement through structural depth.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Structure-axis navigation (←/→): descend into child, ascend to parent"
+  source: "ai"
+  goals: |
+    - Allow descent into any step's own descended view as a recursive context
+    - Make ascent symmetrical and cheap
+  rationale: |
+    Theory of closure is recursive; navigation must mirror that recursion
+    naturally.
+parents:
+  - id: 2
+    role: axis

@@ -1,0 +1,23 @@
+id: 10
+name: "Phase Transition"
+description: |
+  The boundary between epochs — a structural reconfiguration generating a
+  new delta. Triggered by significant reality shift, desire transformation,
+  a revealing resolution, or an external event. Can span tension boundaries
+  (split, merge).
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Cross-epoch reconfiguration; orthogonal to within-epoch movement; can fork (split) or converge (merge)"
+  source: "ai"
+  goals: |
+    - Mark structural reconfigurations distinct from within-epoch progress
+    - Support fork (split) and converge (merge) transitions across tensions
+    - Auto-detect candidate transitions while letting the user mark significance
+  rationale: |
+    Treating all changes as edits collapses meaningful reconfigurations into
+    noise. Phase transitions give the user a place to compress narrative.
+parents:
+  - id: 9
+    role: boundary

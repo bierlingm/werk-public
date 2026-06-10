@@ -1,0 +1,20 @@
+id: 57
+name: "Release"
+description: |
+  Let go of a tension without accomplishment. A structural move as
+  significant as resolution — it changes the structure honestly.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Let go of a tension without accomplishment; first-class structural move"
+  source: "ai"
+  goals: |
+    - Make releasing as cheap as resolving
+    - Preserve the released tension in the logbook
+  rationale: |
+    Without an easy release, abandoned tensions linger as zombie structure;
+    treating release as significant keeps the live structure honest.
+parents:
+  - id: 3
+    role: gesture

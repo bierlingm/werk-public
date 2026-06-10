@@ -1,0 +1,21 @@
+id: 22
+name: "Implied Window"
+description: |
+  The temporal gap between a step's predecessor's deadline and this step's
+  deadline (or its successor's). Emerges from order + neighboring deadlines.
+  Not a commitment — a structural implication of position.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Inferred execution window from order + neighbor deadlines"
+  source: "ai"
+  goals: |
+    - Compute an implication, not a commitment
+    - Let urgency fall back to implied window when no explicit window is set
+  rationale: |
+    Steps don't always have their own deadlines; the order + neighbors
+    still imply temporal pressure that the instrument should honor.
+parents:
+  - id: 4
+    role: computed

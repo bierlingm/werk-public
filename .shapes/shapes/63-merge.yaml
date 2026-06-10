@@ -1,0 +1,22 @@
+id: 63
+name: "Merge"
+description: |
+  Combine multiple tensions into one when they are recognized as the same
+  concern seen from different angles. Different from composing — composing
+  creates a new parent; merging recognizes identity. Provenance is
+  tracked — `merged_into` edges preserve lineage.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Combine tensions recognized as the same concern; asymmetric or symmetric"
+  source: "ai"
+  goals: |
+    - Support asymmetric merge (`--into`) and symmetric merge (`--as`)
+    - Preserve absorbed tensions' histories in the surviving logbook
+  rationale: |
+    Operative practice often reveals that two tensions are the same; the
+    instrument must let that recognition be made structurally.
+parents:
+  - id: 3
+    role: gesture

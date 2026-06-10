@@ -1,0 +1,22 @@
+id: 55
+name: "Hold"
+description: |
+  Retain a step without positional commitment — either removing it from
+  the order, or creating it in a held state from the start. Held steps
+  are candidates for the theory of closure that have not yet been given
+  a temporal home.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Retain a step without committing to a place in the order"
+  source: "ai"
+  goals: |
+    - Allow candidates to exist without forcing premature positioning
+    - Render held steps at/just above the envelope, collapsed by default
+  rationale: |
+    Not every recognized possibility is ready to be positioned; held
+    state preserves the recognition without forcing the commitment.
+parents:
+  - id: 3
+    role: gesture

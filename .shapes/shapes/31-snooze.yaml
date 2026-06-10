@@ -1,0 +1,21 @@
+id: 31
+name: "Snooze"
+description: |
+  Temporarily hide a tension until a future date. The tension remains
+  active but is excluded from the frontier and survey until the snooze
+  expires. For deferring without releasing.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Defer a tension until a future date; remains active but invisible to frontier"
+  source: "ai"
+  goals: |
+    - Provide a deferral that is not a release
+    - Restore visibility automatically on expiry
+  rationale: |
+    Releasing means letting go; the practitioner often needs to set aside
+    without abandoning. Snooze gives that gesture without abuse.
+parents:
+  - id: 4
+    role: gesture

@@ -1,0 +1,20 @@
+id: 61
+name: "Reorder"
+description: |
+  Restructure the theory of closure by changing the order of operations.
+  A common gesture during planning and revision.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Restructure the order of operations within a theory of closure"
+  source: "ai"
+  goals: |
+    - Allow reordering without losing positional commitment elsewhere
+    - Group multi-step reorderings under a single gesture
+  rationale: |
+    Reordering is how theory of closure adapts to new understanding;
+    grouping mutations preserves the operative meaning.
+parents:
+  - id: 3
+    role: gesture

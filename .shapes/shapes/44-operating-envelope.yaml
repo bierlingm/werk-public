@@ -1,0 +1,26 @@
+id: 44
+name: "Operating Envelope"
+description: |
+  The frontier of action realized as an interaction surface — the bounded
+  space of actionability at the present moment. The primary interaction
+  surface; where the user lands on opening. A dynamic window on the
+  time/order stream that highlights overdue, next step, held steps,
+  input point, and recently resolved.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Primary interaction surface; dynamic window on the stream around NOW"
+  source: "ai"
+  goals: |
+    - Make this the landing surface on every open
+    - Expand/contract by decision load; size itself is a signal
+    - Carry overdue + next + held + input + recently resolved as one zone
+  rationale: |
+    Practitioners need a clear "here is where I act" surface; without an
+    envelope the user lands in a list, not in a structure they inhabit.
+parents:
+  - id: 43
+    role: interaction-zone
+  - id: 67
+    role: primary-zone

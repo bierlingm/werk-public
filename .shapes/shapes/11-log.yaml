@@ -1,0 +1,24 @@
+id: 11
+name: "Log"
+description: |
+  One tension's epoch sequence — the history of deltas for a single tension.
+  Linear, though it may fork at splits. The unit of history. Accessible
+  below current reality by navigating past the reality anchor.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Per-tension epoch sequence; the local history of a tension"
+  source: "ai"
+  goals: |
+    - Provide a per-tension linear history that can be navigated below reality
+    - Encode forks from splits so lineage is recoverable
+  rationale: |
+    A user examining a single tension needs its history, not the global
+    history. The per-tension log is the right grain for that view.
+parents:
+  - id: 9
+    role: sequence
+children:
+  - shape: 12
+    role: composite

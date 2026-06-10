@@ -1,0 +1,36 @@
+id: 12
+name: "Logbook"
+description: |
+  The composite lattice of all logs across all tensions. A DAG linked by
+  provenance (splits/merges), temporal correlation, and semantic content.
+  Not dead weight but *compacted meaning* — each closed epoch crystallizes
+  the open and uncertain into settled fact. Queryable as structure
+  (semantic search, filter by topic/term/tension, cross-epoch pattern
+  analysis), not merely scrollable as history. Previously "ghost geometry."
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Cross-tension epoch DAG; the instrument's queryable memory; compiled model"
+  source: "ai"
+  goals: |
+    - Make epochs queryable across tensions by topic, term, or temporal window
+    - Preserve provenance edges (split_from, merged_into) as first-class
+    - Serve as compiled-meaning resource for AI assistance and human reflection
+  rationale: |
+    Geological strata encode Earth's history in queryable form. A logbook
+    that is merely scrolled is a journal; one that is queryable is a
+    structural resource that supports the practice over years.
+parents:
+  - id: 11
+    role: composite
+children:
+  - shape: 71
+    role: query-layer
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-core/src
+        metadata:
+          summary: Logbase storage and query API live across the core crate
+    role: primary

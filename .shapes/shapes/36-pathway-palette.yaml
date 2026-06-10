@@ -1,0 +1,22 @@
+id: 36
+name: "Pathway Palette"
+description: |
+  A small set of coherent response options (3–5) presented when a gesture
+  produces a structural signal or decision fork. Detected at the data
+  layer, independent of invocation surface — rendered inline in TUI, as
+  informational text in CLI, and as a `signals` array in JSON for agents.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "In-band 3–5-option response set for structural forks; surface-independent"
+  source: "ai"
+  goals: |
+    - Detect forks at the data layer so every surface gets the same options
+    - Keep palettes small and always dismissable
+  rationale: |
+    Modal interruptions break flow; palettes preserve operative pace while
+    offering coherent structural responses.
+parents:
+  - id: 5
+    role: decision-fork

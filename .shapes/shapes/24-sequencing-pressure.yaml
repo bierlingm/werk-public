@@ -1,0 +1,23 @@
+id: 24
+name: "Sequencing Pressure"
+description: |
+  A step ordered later has an earlier deadline than a preceding step. Not
+  necessarily wrong (may reflect genuine real-world pressure) but always
+  noteworthy. The order says "wait" but the deadline says "now."
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Layer-2 signal: order vs deadline ordering conflict; noteworthy by exception"
+  source: "ai"
+  goals: |
+    - Detect every case where order ranking inverts deadline ranking
+    - Surface as a signal-by-exception, not a per-row badge
+  rationale: |
+    The most common silent failure mode in plans is a sequence that the
+    calendar already contradicts. The instrument should name this.
+parents:
+  - id: 4
+    role: signal
+constraints:
+  - 4

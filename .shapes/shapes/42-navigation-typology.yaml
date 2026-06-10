@@ -1,0 +1,24 @@
+id: 42
+name: "Traversal / Framing / Transition"
+description: |
+  Three types of navigation. Traversal — moving the cursor from one
+  element to another (pitch, roll); never mutates; changes where you are.
+  Framing — changing what is visible without moving the cursor's
+  structural position (zoom, frame controls); changes what you see.
+  Transition — crossing a boundary between views or contexts (yaw, roll
+  into a new tension); thresholds exist at transitions.
+profile: 1
+status: proposed
+intent:
+  kind: "pattern"
+  summary: "Three nav kinds: traversal (move), framing (see), transition (cross)"
+  source: "ai"
+  goals: |
+    - Keep traversal mutation-free
+    - Locate threshold/signal surfacing at transitions, not traversals
+  rationale: |
+    Conflating these collapses navigation into a single noisy event stream;
+    separating them lets each carry its own signal weight.
+parents:
+  - id: 2
+    role: navigation-typology

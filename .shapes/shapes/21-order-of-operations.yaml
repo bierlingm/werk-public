@@ -1,0 +1,24 @@
+id: 21
+name: "Order of Operations"
+description: |
+  User-set primitive. Structural sequence set by positioning: what the
+  user judges should come before what. Independent of calendar time.
+  Determines vertical position in the descended view.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "User-committed sequence; determines vertical position; independent of calendar"
+  source: "ai"
+  goals: |
+    - Let the user commit a sequence independent of deadlines
+    - Surface order/deadline conflicts as first-class signals
+  rationale: |
+    Order is judgment about dependence and priority; deadlines are
+    commitment about time. Conflating them loses one of two facts the
+    instrument needs to surface sequencing pressure.
+parents:
+  - id: 4
+    role: primitive
+constraints:
+  - 3

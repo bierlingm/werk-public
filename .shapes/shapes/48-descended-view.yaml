@@ -1,0 +1,25 @@
+id: 48
+name: "Descended View"
+description: |
+  The primary reasoning surface for a single tension. Vertical layout:
+  desired outcome at top edge, remaining theory above envelope, operating
+  envelope at center, accomplished trace below envelope, current reality
+  at bottom edge. Below current reality lies the logbook.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Vertical layout for one tension: desire→theory→envelope→trace→reality→logbook"
+  source: "ai"
+  goals: |
+    - Carry the spatial law (desire above reality) across every breakpoint
+    - Place the envelope at the vertical center of the reasoning surface
+    - Make the logbook reachable by pitch-down past reality
+  rationale: |
+    The reasoning posture works only when the layout is stable; the
+    descended view fixes the layout so the practice can rest on it.
+parents:
+  - id: 46
+    role: layout
+constraints:
+  - 1

@@ -1,0 +1,24 @@
+id: 14
+name: "Mutation"
+description: |
+  An atomic change to instrument state. Always carries a gesture_id linking
+  it to the gesture it belongs to. The instrument's audit-grade record of
+  every state change.
+profile: 1
+status: proposed
+intent:
+  kind: "data-flow"
+  summary: "Atomic state change carrying gesture_id; not a user-facing unit"
+  source: "ai"
+  goals: |
+    - Record every state change as a typed mutation row
+    - Link mutations to their gesture for grouping
+    - Preserve actual_at vs reported timestamp separately
+  rationale: |
+    The audit trail needs atomic resolution. Folding atomicity into the
+    gesture would lose the ability to roll forward partial state.
+parents:
+  - id: 13
+    role: atomic-component
+constraints:
+  - 6

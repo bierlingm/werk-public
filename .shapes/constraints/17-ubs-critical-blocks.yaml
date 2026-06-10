@@ -1,0 +1,22 @@
+id: 17
+name: "UBS Critical Findings Block Commit"
+description: |
+  UBS (Ultimate Bug Scanner) runs automatically on every file write/edit
+  via the Claude Code hook. All CRITICAL findings must be fixed before
+  committing. Warnings are advisory.
+kind: "policy"
+rule: |
+  No commit lands with outstanding CRITICAL UBS findings on the touched
+  files. `ubs --only=rust --diff .` returns clean on the committed diff.
+enforcement: machine
+profile: 1
+status: proposed
+intent:
+  kind: "policy"
+  summary: "Zero CRITICAL UBS findings on every commit"
+  source: "ai"
+  rationale: |
+    Catching critical bugs at commit time prevents the slow accumulation
+    that erodes trust in the codebase.
+  verification_method: |
+    Pre-commit hook + CI run of UBS on changed files.

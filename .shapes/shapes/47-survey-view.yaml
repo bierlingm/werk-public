@@ -1,0 +1,23 @@
+id: 47
+name: "Survey View"
+description: |
+  Navigate time, see structure. The complement to the deck view —
+  foregrounds temporal urgency across all tensions with structural
+  annotations. The Napoleonic field survey. Yaw (Tab) transposes axes,
+  carrying the current selection across the transition.
+profile: 1
+status: proposed
+intent:
+  kind: "feature"
+  summary: "Cross-tension projection: foreground time, annotate structure"
+  source: "ai"
+  goals: |
+    - Show overdue / due-in-frame / held / recently resolved across all tensions
+    - Support narrowing/widening with `[`/`]`
+    - Unify multiple workspaces by *when*, not *where in the tree*
+  rationale: |
+    Without the survey the user is locked inside the current tension and
+    loses the field-level decision of where energy should flow.
+parents:
+  - id: 67
+    role: view

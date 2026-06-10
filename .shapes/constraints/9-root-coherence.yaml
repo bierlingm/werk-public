@@ -1,0 +1,24 @@
+id: 9
+name: "Root Coherence — Few Held Honestly"
+description: |
+  Fewer tensions held honestly produce more structural integrity than
+  many tensions held loosely (Fritz/Catton). The instrument's defaults,
+  prompts, and rendering should reinforce this rather than reward
+  accumulation.
+kind: "guideline"
+rule: |
+  Defaults and recommended workflows favor honest reality updates over
+  proliferating root tensions. The UI does not reward number of tensions
+  as a metric.
+enforcement: manual
+profile: 1
+status: proposed
+intent:
+  kind: "guideline"
+  summary: "Fewer tensions held honestly; defaults must not reward accumulation"
+  source: "ai"
+  rationale: |
+    A wish-list of twenty roots is structurally weaker than five held
+    with honest reality and active theory of closure.
+  verification_method: |
+    Review of new features that surface counts or rankings.

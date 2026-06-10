@@ -1,0 +1,28 @@
+id: 75
+name: "werk-cli"
+description: |
+  CLI binary crate. Hosts the command implementations, `--help` grouping,
+  JSON output, and deep-addressing parsers. Calls werk-core for all
+  mutations.
+profile: 1
+status: proposed
+intent:
+  kind: "module"
+  summary: "CLI binary crate; commands grouped by framework; JSON everywhere"
+  source: "ai"
+  goals: |
+    - Implement every gesture as a command with --json and --help examples
+    - Keep mutation logic in werk-core; this crate is presentation only
+  rationale: |
+    Surface-specific logic in the CLI causes drift between agents and
+    humans; this crate stays a thin presentation layer.
+parents:
+  - id: 1
+    role: crate
+realization:
+  - bindings:
+      - scheme: path
+        value: werk-cli
+        metadata:
+          summary: CLI crate
+    role: primary
