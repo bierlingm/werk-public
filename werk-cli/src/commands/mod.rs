@@ -13,6 +13,7 @@ pub mod doctor;
 pub mod epoch;
 pub mod field;
 pub mod flush;
+pub mod glossary;
 pub mod hold;
 pub mod hooks;
 pub mod horizon;
@@ -125,6 +126,17 @@ pub enum Commands {
         /// Config subcommand (omit to list all values).
         #[command(subcommand)]
         command: Option<ConfigCommand>,
+    },
+
+    /// Explain the instrument's vocabulary (tension, gesture, epoch, ...).
+    #[command(after_help = "\
+Examples:
+  werk glossary                      All terms, grouped by framework
+  werk glossary epoch                One term
+  werk glossary --json               Structured output for agents")]
+    Glossary {
+        /// Term to look up (omit for the full glossary).
+        term: Option<String>,
     },
 
     /// Create a new tension.
@@ -935,7 +947,7 @@ Examples:
     /// The registry lives in `~/.werk/config.toml` under `[workspaces]` and
     /// maps short names to absolute paths. Registered names are accepted
     /// wherever a space identifier is expected — `werk daemon point`, the
-    /// in-tab switcher, and (eventually) `werk -w <name>`.
+    /// in-tab switcher, and `werk -w <name>`.
     #[command(after_help = "\
 Examples:
   werk spaces list                        Show registered spaces

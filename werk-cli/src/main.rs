@@ -43,7 +43,7 @@ Commands by framework:
     list, tree, stats
 
   System
-    init, config, flush, batch, nuke, mcp, serve, daemon, spaces, doctor"
+    init, config, glossary, flush, batch, nuke, mcp, serve, daemon, spaces, doctor"
 )]
 struct Cli {
     /// Output in JSON format.
@@ -126,6 +126,7 @@ fn main() {
         } => werk::commands::compose_up::cmd_compose_up(&output, desired, actual, children),
 
         Commands::Flush => werk::commands::flush::cmd_flush(&output),
+        Commands::Glossary { term } => werk::commands::glossary::cmd_glossary(&output, term),
         Commands::Log {
             id,
             search,
