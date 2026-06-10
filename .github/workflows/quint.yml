@@ -1,0 +1,44 @@
+name: Quint Specs
+
+# The Quint specs in specs/ are the executable version of the conceptual
+# foundation (see CLAUDE.md "Formal Specifications"). This workflow keeps them
+# enforced rather than decorative: typecheck + the core system invariant + the
+# six individual invariants from /verify:check.
+#
+# strongInvariant is deliberately NOT gated here — it is expected to find
+# containment violations (that is its job as a counterexample generator).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "specs/**"
+      - ".github/workflows/quint.yml"
+  pull_request:
+    paths:
+      - "specs/**"
+      - ".github/workflows/quint.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Quint
+        run: npm install -g @informalsystems/quint@0.32.0
+      - name: Typecheck
+        run: quint typecheck specs/werk.qnt
+      - name: Core invariant (systemInvariant)
+        run: |
+          quint run specs/werk.qnt --main=werk --max-samples=10000 \
+            --invariant=systemInvariant --backend=typescript --verbosity=1
+      - name: Individual invariants
+        run: |
+          for inv in desiredNeverEmpty singleParent noSelfEdges edgesValid statusValid siblingPositionsUnique; do
+            echo "── ${inv}"
+            quint run specs/werk.qnt --main=werk --max-samples=5000 \
+              --invariant="${inv}" --backend=typescript --verbosity=1
+          done
