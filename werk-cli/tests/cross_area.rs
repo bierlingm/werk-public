@@ -268,11 +268,14 @@ fn test_lifecycle_json_dynamics_tracking() {
             .success();
     }
 
-    // Check dynamics after updates
+    // Check dynamics after updates. Reality updates are epoch boundaries by
+    // default, and `show` scopes mutations to the present epoch — pass
+    // --history for the complete cross-epoch record.
     let output = cargo_bin_cmd!("werk")
         .arg("--json")
         .arg("show")
         .arg(&id)
+        .arg("--history")
         .current_dir(dir.path())
         .assert()
         .success()
@@ -289,6 +292,14 @@ fn test_lifecycle_json_dynamics_tracking() {
         mutations.as_array().unwrap().len() >= 5,
         "Should have at least 5 mutations (creation + 4 updates), got: {}",
         mutations.as_array().unwrap().len()
+    );
+
+    // Each reality update marks an epoch boundary
+    let epochs = show_json.get("epochs").expect("Should have epochs");
+    assert!(
+        epochs.as_array().unwrap().len() >= 4,
+        "Should have at least 4 epochs (one per reality update), got: {}",
+        epochs.as_array().unwrap().len()
     );
 
     // Resolve
