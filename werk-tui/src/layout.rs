@@ -75,6 +75,9 @@ impl Default for LayoutState {
 
 /// Minimum field height — below this the field is unusable.
 const MIN_FIELD_HEIGHT: u16 = 4;
+/// Minimum field height at orient zoom — anchors take priority (full
+/// desire/reality text), the field keeps the input point plus a summary.
+const MIN_FIELD_HEIGHT_ORIENT: u16 = 2;
 
 impl LayoutState {
     /// Recompute regime from terminal dimensions.
@@ -107,18 +110,25 @@ impl LayoutState {
     /// When there is no parent (root level), pass 0 for both — desire and reality
     /// collapse to zero height and the field gets everything.
     ///
-    /// Heights are capped to ensure the field gets at least MIN_FIELD_HEIGHT lines.
-    pub fn split(&self, area: Rect, desire_h: u16, reality_h: u16) -> PaneRects {
+    /// Heights are capped to ensure the field gets at least MIN_FIELD_HEIGHT
+    /// lines (MIN_FIELD_HEIGHT_ORIENT at orient zoom, where the anchors'
+    /// full text takes priority over the field).
+    pub fn split(&self, area: Rect, desire_h: u16, reality_h: u16, orient: bool) -> PaneRects {
         // Apply user overrides if set (future drag-resize).
         let desire_natural = self.desire_height.unwrap_or(desire_h);
         let reality_natural = self.reality_height.unwrap_or(reality_h);
 
         // Cap desire/reality to ensure field gets minimum space.
+        let min_field = if orient {
+            MIN_FIELD_HEIGHT_ORIENT
+        } else {
+            MIN_FIELD_HEIGHT
+        };
         let available = area.height;
         let desire_capped =
-            desire_natural.min(available.saturating_sub(MIN_FIELD_HEIGHT + reality_natural));
+            desire_natural.min(available.saturating_sub(min_field + reality_natural));
         let reality_capped =
-            reality_natural.min(available.saturating_sub(MIN_FIELD_HEIGHT + desire_capped));
+            reality_natural.min(available.saturating_sub(min_field + desire_capped));
 
         let layout = Flex::vertical()
             .constraints([
@@ -132,6 +142,38 @@ impl LayoutState {
             desire: layout[0],
             field: layout[1],
             reality: layout[2],
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn split_orient_gives_anchors_priority() {
+        let layout = LayoutState::default();
+        let area = Rect::new(0, 0, 80, 20);
+        // Anchors want 18 of 20 lines — too tall to fit alongside the field.
+        let normal = layout.split(area, 8, 10, false);
+        let orient = layout.split(area, 8, 10, true);
+        // Normal preserves the field; orient cedes it to the anchors.
+        assert_eq!(normal.field.height, 4);
+        assert_eq!(orient.field.height, 2);
+        let normal_anchors = normal.desire.height + normal.reality.height;
+        let orient_anchors = orient.desire.height + orient.reality.height;
+        assert!(orient_anchors > normal_anchors);
+    }
+
+    #[test]
+    fn split_uncapped_when_anchors_fit() {
+        let layout = LayoutState::default();
+        let area = Rect::new(0, 0, 80, 40);
+        for orient in [false, true] {
+            let panes = layout.split(area, 5, 6, orient);
+            assert_eq!(panes.desire.height, 5);
+            assert_eq!(panes.reality.height, 6);
+            assert_eq!(panes.field.height, 29);
         }
     }
 }

@@ -165,7 +165,7 @@ pub struct InstrumentApp {
 
     // Spatial layout — three-pane model with responsive breakpoints.
     pub layout: crate::layout::LayoutState,
-    // Focus graph — skeleton for Phase 2, wired to navigation in Phase 4.
+    // Focus graph — one node per selectable frontier item, drives j/k navigation.
     pub focus_state: crate::focus::FocusState,
 
     // Theme — resolved at startup for the detected terminal mode.
@@ -937,6 +937,15 @@ impl InstrumentApp {
         }
         if self.recent_expanded {
             frontier.show_recent = frontier.recent.len();
+        }
+        // Orient zoom (V9): the widest stop — the full structure is visible.
+        // Route and held expand fully so every sibling is individually shown
+        // and navigable; accumulated/recent stay as computed (history is not
+        // structure). Render-time reconciliation still compresses bottom-up
+        // if the terminal is too short.
+        if self.deck_zoom == crate::deck::ZoomLevel::Orient {
+            frontier.show_route = frontier.route.len();
+            frontier.show_held = frontier.held.len();
         }
         // Rebuild focus graph from the new frontier
         let has_desire = frontier.has_desire_anchor;

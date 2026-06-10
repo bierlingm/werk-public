@@ -56,6 +56,7 @@ pub fn build_registry() -> HelpRegistry {
                 Keybinding::new("h / Bksp", "ascend out"),
                 Keybinding::new("g/G", "jump to top/bottom"),
                 Keybinding::new("Space", "gaze (peek)"),
+                Keybinding::new("Shift+Enter", "orient (zoom out)"),
                 Keybinding::new("1-9", "act on alert"),
                 // Reorder
                 Keybinding::new("Shift+J/K", "reorder position"),

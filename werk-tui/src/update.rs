@@ -173,7 +173,8 @@ impl Model for InstrumentApp {
                     let cols = self.compute_cols(w);
                     let (desire_h, desire_lines) = self.desire_zone_height(w, &cols);
                     let reality_h = self.reality_zone_height(w);
-                    let panes = self.layout.split(content, desire_h, reality_h);
+                    let orient = self.deck_zoom == crate::deck::ZoomLevel::Orient;
+                    let panes = self.layout.split(content, desire_h, reality_h, orient);
 
                     // Desire and reality anchors
                     let frontier = self.current_frontier();
@@ -647,13 +648,21 @@ impl InstrumentApp {
                 // Recent item: Enter descends to that tension (as #205 desire specifies)
                 if let crate::deck::CursorTarget::RecentItem(idx) = self.focus_state.cursor_target()
                 {
-                    // Dismiss any peek first
-                    self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                    // Dismiss any peek first; orient persists across descent.
+                    if self.deck_zoom.has_detail() {
+                        self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                    }
                     self.focused_detail = None;
                     self.focused_note = None;
                     if let Some(entry) = self.frontier.recent.get(idx).cloned() {
                         self.descend(&entry.tension_id);
                     }
+                    return Cmd::none();
+                }
+                // Enter zooms in one stop: orient → normal.
+                if self.deck_zoom == crate::deck::ZoomLevel::Orient {
+                    self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                    self.recompute_frontier();
                     return Cmd::none();
                 }
                 // Enter: if already in Focus, dismiss. If in Peek, upgrade to Focus. Otherwise enter Focus.
@@ -682,9 +691,17 @@ impl InstrumentApp {
                 }
                 Cmd::none()
             }
-            // Shift+Enter — orient zoom (V9 placeholder)
+            // Shift+Enter — zoom out one stop on the density axis (V9):
+            // focus/peek → normal → orient. At orient it toggles back to normal.
             Msg::ShiftSubmit => {
-                self.set_transient("orient zoom: coming soon");
+                let next = self.deck_zoom.wider();
+                if next != self.deck_zoom {
+                    self.deck_zoom = next;
+                    self.focused_detail = None;
+                    self.focused_note = None;
+                    // Expansion and focus graph depend on the zoom level.
+                    self.recompute_frontier();
+                }
                 Cmd::none()
             }
 
@@ -696,7 +713,10 @@ impl InstrumentApp {
             }
 
             Msg::Char('g') | Msg::JumpTop => {
-                self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                // Dismiss item-level detail; orient persists (it's field-wide).
+                if self.deck_zoom.has_detail() {
+                    self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                }
                 self.focused_detail = None;
                 self.focused_note = None;
                 // Navigate to first focus node
@@ -706,7 +726,9 @@ impl InstrumentApp {
                 Cmd::none()
             }
             Msg::Char('G') | Msg::JumpBottom => {
-                self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                if self.deck_zoom.has_detail() {
+                    self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                }
                 self.focused_detail = None;
                 self.focused_note = None;
                 // Navigate to last focus node
@@ -749,11 +771,16 @@ impl InstrumentApp {
                         self.deck_zoom = crate::deck::ZoomLevel::Peek;
                     }
                 } else if let Some(entry) = self.action_target().cloned() {
+                    let was_orient = self.deck_zoom == crate::deck::ZoomLevel::Orient;
                     let mut detail = self.load_focus_detail(&entry);
                     detail.actual = String::new(); // peek = no reality
                     detail.recent_notes = Vec::new(); // peek = no notes
                     self.focused_detail = Some(detail);
                     self.deck_zoom = crate::deck::ZoomLevel::Peek;
+                    if was_orient {
+                        // Leaving orient changes expansion — rebuild the frontier.
+                        self.recompute_frontier();
+                    }
                 }
                 Cmd::none()
             }
@@ -1067,6 +1094,9 @@ impl InstrumentApp {
                     self.deck_zoom = crate::deck::ZoomLevel::Normal;
                     self.focused_detail = None;
                     self.focused_note = None;
+                } else if self.deck_zoom == crate::deck::ZoomLevel::Orient {
+                    self.deck_zoom = crate::deck::ZoomLevel::Normal;
+                    self.recompute_frontier();
                 }
                 Cmd::none()
             }

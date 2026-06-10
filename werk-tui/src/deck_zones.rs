@@ -78,11 +78,25 @@ pub fn build_child_line(
         glyph_color.unwrap_or(base_style)
     };
 
-    // Left column: deadline label
-    let left_str = entry.horizon_label.as_deref().unwrap_or("").to_string();
-    let left_padded = format!("{:<width$}", left_str, width = cols.left);
+    // Left column: deadline label, with ordinal prefix at orient zoom.
+    let deadline_str = entry.horizon_label.as_deref().unwrap_or("");
+    let left_padded = if cols.ordinal_w > 0 {
+        let ordinal = entry
+            .position
+            .map(|p| format!("{:>width$}", p, width = cols.ordinal_w))
+            .unwrap_or_else(|| " ".repeat(cols.ordinal_w));
+        let deadline_w = cols.left.saturating_sub(cols.ordinal_w + 1);
+        format!(
+            "{} {:<width$}",
+            ordinal,
+            deadline_str,
+            width = deadline_w
+        )
+    } else {
+        format!("{:<width$}", deadline_str, width = cols.left)
+    };
 
-    // Right sub-columns: [id] [→] [age]
+    // Right sub-columns: [id] [→(+count at orient)] [age]
     let id_num = entry
         .short_code
         .map(|sc| format!("{:0>width$}", sc, width = cols.id_width))
@@ -90,9 +104,13 @@ pub fn build_child_line(
 
     let right_str = if cols.age_width > 0 {
         let arrow = if entry.child_count > 0 {
-            "\u{2192}"
+            if cols.count_w > 0 {
+                format!("\u{2192}{:<width$}", entry.child_count, width = cols.count_w)
+            } else {
+                "\u{2192}".to_string()
+            }
         } else {
-            " "
+            " ".repeat(1 + cols.count_w)
         };
         let age_str = format!("{:>width$}", entry.created_age, width = cols.age_width);
         format!("{} {} {}", id_num, arrow, age_str)
@@ -764,5 +782,137 @@ pub fn truncate_str(s: &str, max: usize) -> String {
     } else {
         let t: String = s.chars().take(max.saturating_sub(1)).collect();
         format!("{}\u{2026}", t)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::deck::{ColumnLayout, OrientChrome};
+    use crate::layout::SizeRegime;
+    use crate::theme::{InstrumentStyles, instrument_theme};
+
+    fn test_styles() -> InstrumentStyles {
+        InstrumentStyles::resolve(&instrument_theme().resolve(true))
+    }
+
+    fn test_entry(position: Option<i32>, child_count: usize) -> FieldEntry {
+        FieldEntry {
+            id: "01TEST".to_string(),
+            desired: "a test desire".to_string(),
+            actual: "a test reality".to_string(),
+            status: TensionStatus::Active,
+            has_children: child_count > 0,
+            child_count,
+            parent_id: None,
+            position,
+            horizon_label: Some("Mar 24".to_string()),
+            temporal_urgency: 0.5,
+            short_code: Some(7),
+            created_age: "2d".to_string(),
+            last_status_change: chrono::Utc::now(),
+        }
+    }
+
+    fn line_text(line: &Line<'_>) -> String {
+        line.spans().iter().map(|s| s.content.as_ref()).collect()
+    }
+
+    #[test]
+    fn child_line_orient_shows_ordinal_and_child_count() {
+        let cols = ColumnLayout::compute(
+            100,
+            Some("Mar 24"),
+            42,
+            3,
+            SizeRegime::Expansive,
+            Some(OrientChrome {
+                ordinal_w: 2,
+                count_w: 2,
+            }),
+        );
+        let entry = test_entry(Some(3), 12);
+        let line = build_child_line(
+            &entry,
+            "\u{25c6}",
+            false,
+            false,
+            0,
+            None,
+            &cols,
+            100,
+            &test_styles(),
+        );
+        let text = line_text(&line);
+        // Ordinal precedes the deadline in the left column.
+        assert!(
+            text.trim_start().starts_with("3 Mar 24"),
+            "expected ordinal before deadline, got: {text:?}"
+        );
+        // Child count follows the arrow in the right column.
+        assert!(
+            text.contains("\u{2192}12"),
+            "expected \u{2192}12 child count, got: {text:?}"
+        );
+    }
+
+    #[test]
+    fn child_line_orient_unpositioned_blank_ordinal() {
+        let cols = ColumnLayout::compute(
+            100,
+            Some("Mar 24"),
+            42,
+            3,
+            SizeRegime::Expansive,
+            Some(OrientChrome {
+                ordinal_w: 2,
+                count_w: 2,
+            }),
+        );
+        let entry = test_entry(None, 0);
+        let line = build_child_line(
+            &entry,
+            "\u{2727}",
+            false,
+            false,
+            HELD_INDENT,
+            None,
+            &cols,
+            100,
+            &test_styles(),
+        );
+        let text = line_text(&line);
+        // No ordinal, no arrow — but the deadline still renders.
+        assert!(text.contains("Mar 24"), "deadline missing: {text:?}");
+        assert!(!text.contains('\u{2192}'), "unexpected arrow: {text:?}");
+        // Lines are width-padded for the selection highlight.
+        assert_eq!(text.chars().count(), 100);
+    }
+
+    #[test]
+    fn child_line_normal_keeps_bare_arrow() {
+        let cols =
+            ColumnLayout::compute(100, Some("Mar 24"), 42, 3, SizeRegime::Expansive, None);
+        let entry = test_entry(Some(3), 12);
+        let line = build_child_line(
+            &entry,
+            "\u{25c6}",
+            false,
+            false,
+            0,
+            None,
+            &cols,
+            100,
+            &test_styles(),
+        );
+        let text = line_text(&line);
+        // Arrow with no count outside orient.
+        assert!(text.contains('\u{2192}'), "arrow missing: {text:?}");
+        assert!(!text.contains("\u{2192}12"), "count leaked: {text:?}");
+        // No ordinal prefix — left column starts with the deadline.
+        assert!(
+            text.trim_start().starts_with("Mar 24"),
+            "expected bare deadline, got: {text:?}"
+        );
     }
 }

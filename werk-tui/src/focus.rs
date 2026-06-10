@@ -1,9 +1,8 @@
 //! Focus graph for spatial navigation.
 //!
-//! Phase 2 delivered the skeleton (7 static zone nodes).
-//! Phase 4 (#165) expands this: each selectable item in the frontier
-//! gets a FocusNode, wired vertically. j/k navigation traverses the
-//! graph instead of incrementing a flat cursor index.
+//! Each selectable item in the frontier gets a FocusNode, wired
+//! vertically. j/k navigation traverses the graph instead of
+//! incrementing a flat cursor index.
 
 use ftui::layout::Rect;
 use ftui::widgets::{FocusGraph, FocusId, FocusNode, NavDirection};

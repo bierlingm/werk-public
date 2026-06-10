@@ -1,8 +1,9 @@
-//! Deck view — the new TUI rendering for the operative instrument.
+//! Deck view — the TUI rendering for the operative instrument.
 //!
-//! V1: Skeleton with column layout.
-//! V2: Frontier computation + console. Children classified into zones,
-//!     rendered in the middle area. Pitch navigation through selectable items.
+//! Children are classified into frontier zones (route, overdue, next, held,
+//! accumulated, recent) and rendered in the field between the desire and
+//! reality anchors. Pitch navigation moves the cursor through selectable
+//! items; the zoom axis (orient / normal / focus) controls density.
 
 use ftui::Frame;
 use ftui::layout::{Constraint, Flex, Rect};
@@ -66,7 +67,8 @@ pub struct RecentEntry {
 /// Computed column widths for the deck layout.
 #[derive(Debug, Clone)]
 pub struct ColumnLayout {
-    /// Width of the left column (deadline display).
+    /// Width of the left column (deadline display; at orient zoom also the
+    /// ordinal prefix — `ordinal_w` + 1 separator space are folded in).
     pub left: usize,
     /// Gutter width between columns (2 in standard, 1 in compact).
     pub gutter: usize,
@@ -80,6 +82,11 @@ pub struct ColumnLayout {
     pub id_width: usize,
     /// Right sub-column: age width.
     pub age_width: usize,
+    /// Left sub-column: ordinal width (orient zoom only, 0 otherwise).
+    pub ordinal_w: usize,
+    /// Right sub-column: child-count digits after the → arrow
+    /// (orient zoom only, 0 otherwise — arrow alone is 1 char).
+    pub count_w: usize,
 }
 
 /// Gutter width between columns.
@@ -152,6 +159,7 @@ impl ColumnLayout {
         max_id: usize,
         max_age_len: usize,
         regime: crate::layout::SizeRegime,
+        orient: Option<OrientChrome>,
     ) -> Self {
         use crate::layout::SizeRegime;
 
@@ -160,7 +168,7 @@ impl ColumnLayout {
 
         // Left column = max of all deadlines in view (min 6).
         // In Compact: abbreviate to 3 chars (enough for "Jun") if no deadline.
-        let left = match regime {
+        let deadline_w = match regime {
             SizeRegime::Compact => deadline_label
                 .map(|d| d.chars().count().min(6).max(3))
                 .unwrap_or(3),
@@ -169,7 +177,19 @@ impl ColumnLayout {
                 .unwrap_or(MIN_LEFT),
         };
 
-        // Right sub-columns: [id][space][→][space][age]
+        // Orient chrome: ordinal prefix in the left column, child-count
+        // digits after the arrow. Both 0 outside orient zoom.
+        let ordinal_w = orient.map(|o| o.ordinal_w).unwrap_or(0);
+        let count_w = orient.map(|o| o.count_w).unwrap_or(0);
+
+        // Ordinal + separator space fold into the left column total.
+        let left = if ordinal_w > 0 {
+            ordinal_w + 1 + deadline_w
+        } else {
+            deadline_w
+        };
+
+        // Right sub-columns: [id][space][→(+count)][space][age]
         let id_width = if max_id >= 100 { 3 } else { 2 };
 
         // Age: hidden in Compact, visible in Standard+.
@@ -181,7 +201,7 @@ impl ColumnLayout {
 
         // Right total depends on whether age is shown.
         let right = if age_width > 0 {
-            id_width + 1 + 1 + 1 + age_width // id + space + arrow + space + age
+            id_width + 1 + 1 + count_w + 1 + age_width // id + space + arrow+count + space + age
         } else {
             id_width // just the ID
         };
@@ -197,8 +217,20 @@ impl ColumnLayout {
             right,
             id_width,
             age_width,
+            ordinal_w,
+            count_w,
         }
     }
+}
+
+/// Extra column widths for orient zoom: ordinals on positioned items and
+/// child counts after the → arrow.
+#[derive(Debug, Clone, Copy)]
+pub struct OrientChrome {
+    /// Digits needed for the widest position ordinal in view.
+    pub ordinal_w: usize,
+    /// Digits needed for the largest child count in view.
+    pub count_w: usize,
 }
 
 // ---------------------------------------------------------------------------
@@ -275,7 +307,7 @@ impl Frontier {
                         // V5: only include in accumulated if resolved/released after epoch boundary
                         let in_current_epoch = match epoch_boundary {
                             Some(boundary) => entry.last_status_change >= boundary,
-                            None => true, // no epoch boundary = show all (stub behavior)
+                            None => true, // no epoch cut yet — the whole history is the current epoch
                         };
                         if in_current_epoch {
                             frontier.accumulated.push(AccumulatedItem::Child(i));
@@ -549,15 +581,19 @@ impl CursorTarget {
 }
 
 // ---------------------------------------------------------------------------
-// Zoom level (V1: Normal only)
+// Zoom level — the density axis (orient / normal / focus)
 // ---------------------------------------------------------------------------
 
+/// Focal length along the density axis. Enter zooms in (orient → normal →
+/// focus), SHIFT+Enter zooms out (focus/peek → normal → orient). Peek sits
+/// between normal and focus — a lighter detail card reached with Space.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ZoomLevel {
     Normal,
     Focus,
     Peek,
-    #[allow(dead_code)]
+    /// V9 — widest stop: full anchor texts, all held items expanded,
+    /// ordinals and child counts visible. Peripheral awareness.
     Orient,
 }
 
@@ -565,6 +601,16 @@ impl ZoomLevel {
     /// True if inline detail is showing (either Focus or Peek).
     pub fn has_detail(&self) -> bool {
         matches!(self, ZoomLevel::Focus | ZoomLevel::Peek)
+    }
+
+    /// One stop wider on the density axis (SHIFT+Enter). At orient — the
+    /// widest stop — SHIFT+Enter returns to normal, so the gesture toggles.
+    pub fn wider(self) -> Self {
+        match self {
+            ZoomLevel::Focus | ZoomLevel::Peek => ZoomLevel::Normal,
+            ZoomLevel::Normal => ZoomLevel::Orient,
+            ZoomLevel::Orient => ZoomLevel::Normal,
+        }
     }
 }
 
@@ -638,7 +684,38 @@ impl InstrumentApp {
             .map(|s| s.created_age.chars().count())
             .max()
             .unwrap_or(2);
-        ColumnLayout::compute(w, widest_deadline, max_id, max_age_len, self.layout.regime)
+        // Orient zoom: reserve columns for ordinals and child counts.
+        let orient = if self.deck_zoom == ZoomLevel::Orient {
+            let max_position = self
+                .siblings
+                .iter()
+                .filter_map(|s| s.position)
+                .max()
+                .unwrap_or(0);
+            let max_child_count = self.siblings.iter().map(|s| s.child_count).max().unwrap_or(0);
+            Some(OrientChrome {
+                ordinal_w: if max_position > 0 {
+                    digit_count(max_position as usize)
+                } else {
+                    0
+                },
+                count_w: if max_child_count > 0 {
+                    digit_count(max_child_count)
+                } else {
+                    0
+                },
+            })
+        } else {
+            None
+        };
+        ColumnLayout::compute(
+            w,
+            widest_deadline,
+            max_id,
+            max_age_len,
+            self.layout.regime,
+            orient,
+        )
     }
 
     /// Compute desire zone height and pre-wrapped lines.
@@ -2138,6 +2215,9 @@ impl InstrumentApp {
         };
 
         let mut bar = StatusLine::new().style(self.styles.lever);
+        if self.deck_zoom == ZoomLevel::Orient {
+            bar = bar.left(StatusItem::text("orient"));
+        }
         if !events_text.is_empty() {
             bar = bar.left(StatusItem::text(&events_text));
         }
@@ -2152,6 +2232,11 @@ impl InstrumentApp {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+/// Number of decimal digits needed to display `n` (1 for 0).
+pub fn digit_count(n: usize) -> usize {
+    if n == 0 { 1 } else { (n.ilog10() + 1) as usize }
+}
 
 /// Word-wrap text to a given width.
 pub fn word_wrap(text: &str, width: usize) -> Vec<String> {
@@ -2190,5 +2275,70 @@ pub fn truncate_str(s: &str, max: usize) -> String {
     } else {
         let truncated: String = s.chars().take(max.saturating_sub(3)).collect();
         format!("{}...", truncated)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::layout::SizeRegime;
+
+    #[test]
+    fn zoom_axis_wider_transitions() {
+        // Shift+Enter zooms out one stop; at orient it toggles back to normal.
+        assert_eq!(ZoomLevel::Focus.wider(), ZoomLevel::Normal);
+        assert_eq!(ZoomLevel::Peek.wider(), ZoomLevel::Normal);
+        assert_eq!(ZoomLevel::Normal.wider(), ZoomLevel::Orient);
+        assert_eq!(ZoomLevel::Orient.wider(), ZoomLevel::Normal);
+    }
+
+    #[test]
+    fn orient_is_not_detail() {
+        // Orient is field-wide context, not an inline detail card —
+        // j/k navigation and descent must not dismiss it.
+        assert!(!ZoomLevel::Orient.has_detail());
+        assert!(ZoomLevel::Focus.has_detail());
+        assert!(ZoomLevel::Peek.has_detail());
+    }
+
+    #[test]
+    fn digit_count_boundaries() {
+        assert_eq!(digit_count(0), 1);
+        assert_eq!(digit_count(9), 1);
+        assert_eq!(digit_count(10), 2);
+        assert_eq!(digit_count(99), 2);
+        assert_eq!(digit_count(100), 3);
+    }
+
+    #[test]
+    fn column_layout_orient_chrome_widens_left_and_right() {
+        let normal =
+            ColumnLayout::compute(100, Some("Mar 24"), 42, 3, SizeRegime::Expansive, None);
+        let orient = ColumnLayout::compute(
+            100,
+            Some("Mar 24"),
+            42,
+            3,
+            SizeRegime::Expansive,
+            Some(OrientChrome {
+                ordinal_w: 2,
+                count_w: 2,
+            }),
+        );
+        // Ordinal digits + separator space fold into the left column.
+        assert_eq!(orient.left, normal.left + 3);
+        assert_eq!(orient.ordinal_w, 2);
+        // Child-count digits widen the right column.
+        assert_eq!(orient.right, normal.right + 2);
+        assert_eq!(orient.count_w, 2);
+        // The main text column absorbs the difference.
+        assert_eq!(orient.main + 5, normal.main);
+    }
+
+    #[test]
+    fn column_layout_without_orient_has_no_chrome() {
+        let cols = ColumnLayout::compute(100, Some("Mar 24"), 42, 3, SizeRegime::Standard, None);
+        assert_eq!(cols.ordinal_w, 0);
+        assert_eq!(cols.count_w, 0);
     }
 }

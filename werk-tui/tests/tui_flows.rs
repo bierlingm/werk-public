@@ -180,3 +180,53 @@ fn frame_capture_does_not_panic() {
     let _buf = sim.capture_frame(80, 24);
     assert_eq!(sim.frame_count(), 1);
 }
+
+#[test]
+fn orient_zoom_round_trip() {
+    use werk_tui::deck::ZoomLevel;
+
+    let mut sim = ProgramSimulator::new(test_app());
+    sim.init();
+
+    // Two tensions so the frontier has content to expand.
+    send(&mut sim, Msg::StartAdd);
+    type_text(&mut sim, "First step");
+    send(&mut sim, Msg::Submit);
+    send(&mut sim, Msg::StartAdd);
+    type_text(&mut sim, "Second step");
+    send(&mut sim, Msg::Submit);
+    assert_eq!(sim.model().siblings.len(), 2);
+    assert_eq!(sim.model().deck_zoom, ZoomLevel::Normal);
+
+    // Shift+Enter zooms out to orient.
+    send(&mut sim, Msg::ShiftSubmit);
+    assert_eq!(sim.model().deck_zoom, ZoomLevel::Orient);
+
+    // At orient the full structure is expanded.
+    let frontier = &sim.model().frontier;
+    assert_eq!(frontier.show_held, frontier.held.len());
+    assert_eq!(frontier.show_route, frontier.route.len());
+
+    // Rendering at orient must not panic.
+    let _buf = sim.capture_frame(80, 24);
+
+    // Navigation keeps orient active — it's field-wide, not item detail.
+    send(&mut sim, Msg::Char('j'));
+    assert_eq!(sim.model().deck_zoom, ZoomLevel::Orient);
+
+    // Shift+Enter toggles back to normal.
+    send(&mut sim, Msg::ShiftSubmit);
+    assert_eq!(sim.model().deck_zoom, ZoomLevel::Normal);
+
+    // Esc also exits orient.
+    send(&mut sim, Msg::ShiftSubmit);
+    assert_eq!(sim.model().deck_zoom, ZoomLevel::Orient);
+    send(&mut sim, Msg::Cancel);
+    assert_eq!(sim.model().deck_zoom, ZoomLevel::Normal);
+
+    // Enter zooms in one stop from orient (orient → normal, not focus).
+    send(&mut sim, Msg::ShiftSubmit);
+    send(&mut sim, Msg::Submit);
+    assert_eq!(sim.model().deck_zoom, ZoomLevel::Normal);
+    assert!(sim.model().focused_detail.is_none());
+}
