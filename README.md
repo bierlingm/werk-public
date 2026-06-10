@@ -31,6 +31,8 @@ werk add "Novel is drafted" "42,000 words. Stuck."   # declare a tension
 werk                                                 # open the instrument
 ```
 
+Vocabulary unclear at any point? `werk glossary` explains every term from inside the CLI (`werk glossary epoch` for one term).
+
 For the command line daily loop:
 
 ```bash
@@ -107,7 +109,8 @@ werk mcp
 
 Protocol surface for AI agents. Starts an [MCP](https://modelcontextprotocol.io/) server on stdio transport, exposing every gesture as a typed tool. Direct library calls — no subprocess overhead.
 
-31 tools organized as:
+32 tools organized as:
+- **Orient** (1) — orient (call first: compressed primer on vocabulary, addressing, palette actions, plus a live field snapshot — built for cold-start agents)
 - **Read** (4) — show (pass `full=true` for ancestors/siblings/engagement), tree, list (rich filtering), stats (field aggregates — temporal, attention, changes, trajectory, engagement, drift, health)
 - **Search** (2) — search, query_logbase
 - **Gesture** (17) — add, compose, reality, desire, resolve, release, reopen, move_tension, hold, position, horizon, rm, snooze, recur, split, merge, undo_gesture
