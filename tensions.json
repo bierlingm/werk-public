@@ -1,16 +1,16 @@
 {
-  "flushed_at": "2026-05-02T15:43:01Z",
+  "flushed_at": "2026-06-11T08:49:38Z",
   "summary": {
-    "active": 68,
-    "released": 63,
-    "resolved": 171,
-    "total": 302
+    "active": 56,
+    "released": 68,
+    "resolved": 179,
+    "total": 303
   },
   "tensions": [
     {
-      "actual": "v1.6.0. Individual practice is solid — every operative gesture available across TUI, CLI, MCP, web, and desktop; signals, logbase, undo, and world-class config all shipped. A global space at ~/.werk/ and aggregate field command center let one practitioner tend many spaces. Cooperative practice remains the open gap: no multi-participant model, no shared-state mechanism. Substrate for the next horizon (generic edges #154, cross-space addressing #100, browser new-tab frontier #269) is designed, not user-facing.",
+      "actual": "v1.6.0 + post-release work. Individual practice is solid — every operative gesture available across TUI, CLI, MCP, web, and desktop; signals, logbase, undo, and world-class config all shipped. A global space at ~/.werk/ and aggregate field command center let one practitioner tend many spaces (#96 resolved). Cross-space addressing shipped (#100 resolved). Show redesigned as composable CLI briefing (#298). Recent zone live at root (#205). GitButler integration removed in favor of plain git; #208 released. v2 substrate planted under #291 (warranty, capitalization signs, engagement, provenance, authority/scope split, open core boundary). werk-web grew view projections (#310 partial). Agentic-inbox surface online via cloudflared (#306 resolved). Cooperative practice remains the open frontier (#4): no multi-participant model, no shared-state mechanism. Operational follow-through pending (full web gesture parity #310, Hetzner deploy #308, --remote/replica modes #309, backup retention #311, werk-log/1.0 spec #307).",
       "created_at": "2026-03-24T17:52:25.892325+00:00",
-      "desired": "werk is a mature tool for practicing structural dynamics — individually and cooperatively",
+      "desired": "sigil tab refresh check c 1778268820 (mutated)",
       "horizon": "2026-08",
       "id": "01KMGFKXS4WWAEG87Y6TK9XCBC",
       "parent_id": null,
@@ -357,7 +357,7 @@
       "parent_id": "01KMGFKXTZYXZJ6ZQQXB632771",
       "position": null,
       "short_code": 34,
-      "status": "Active"
+      "status": "Released"
     },
     {
       "actual": "TUI fully wired into gesture/session model. Every TUI mutation (add, resolve, release, edit desire/reality/horizon, reorder, position, hold, note, undo, move) creates a gesture linked to the store session. Sessions start on TUI launch, end on drop. Epoch boundaries carry trigger gesture IDs. Children snapshots match CLI format (actual + position). Telemetry log correlates with store session ID. Multiple concurrent TUIs and CLI/MCP work correctly — each process holds its own session_id, no global state queries.",
@@ -1006,7 +1006,7 @@
       "parent_id": null,
       "position": null,
       "short_code": 96,
-      "status": "Active"
+      "status": "Resolved"
     },
     {
       "actual": "Every command now has after_help examples showing real invocations with short codes. Covers: add, compose, epoch, horizon, show, reality, desire, resolve, release, reopen, snooze, recur, rm, move, hold, position, note, health, list, tree, context, diff, nuke. Examples use short codes throughout (no ULIDs).",
@@ -2205,10 +2205,10 @@
       "parent_id": "01KMGFKXS4WWAEG87Y6TK9XCBC",
       "position": null,
       "short_code": 208,
-      "status": "Active"
+      "status": "Released"
     },
     {
-      "actual": "werk mutations return minimal confirmation. GitButler's --status-after pattern shows: one command, complete state.",
+      "actual": "Shipped. werk-cli/src/mutation_echo.rs implements the echo. reality, desire, resolve (and other writes) accept --show-after. Both human and JSON modes return the updated tension state in one round-trip.",
       "created_at": "2026-04-09T22:38:46.588594+00:00",
       "desired": "mutations echo back the affected tension — --show-after on every write command gives complete feedback in one round-trip",
       "horizon": null,
@@ -2216,7 +2216,7 @@
       "parent_id": "01KNT6BF1ERTX9DNK11631DMNN",
       "position": null,
       "short_code": 209,
-      "status": "Active"
+      "status": "Resolved"
     },
     {
       "actual": "GitButler's mark system lets you say 'everything goes here'. werk has no CLI equivalent — every command needs an explicit ID.",
@@ -2227,18 +2227,18 @@
       "parent_id": "01KNT6BF1ERTX9DNK11631DMNN",
       "position": null,
       "short_code": 210,
-      "status": "Active"
+      "status": "Released"
     },
     {
-      "actual": "resolve, rm, move, split, merge have --dry-run. position and batch do not.",
+      "actual": "Shipped (commit 16adb152). werk position now accepts --dry-run; preview path returns previous/new position without mutation, in both human and JSON modes. All mutation commands (resolve, rm, move, split, merge, batch, undo, position) have dry-run coverage.",
       "created_at": "2026-04-09T22:38:57.054583+00:00",
       "desired": "--dry-run covers all destructive and reordering gestures — position and batch get preview mode",
       "horizon": null,
       "id": "01KNT6C20YWCYBGT677AWR14R7",
-      "parent_id": "01KNT6BF1ERTX9DNK11631DMNN",
+      "parent_id": "01KP6YQNZ7C9Q0NPNFVE7AE767",
       "position": null,
       "short_code": 211,
-      "status": "Active"
+      "status": "Resolved"
     },
     {
       "actual": "GitButler's rub matrix determines operations from types. werk has no CLI affordance that says 'here is what you can do with this tension right now'.",
@@ -2249,7 +2249,7 @@
       "parent_id": "01KNT6BF1ERTX9DNK11631DMNN",
       "position": null,
       "short_code": 212,
-      "status": "Active"
+      "status": "Released"
     },
     {
       "actual": "GitButler's oplog snapshot lets you name a point in time. werk has gesture undo but no named restore points.",
@@ -2260,7 +2260,7 @@
       "parent_id": "01KNT6BF1ERTX9DNK11631DMNN",
       "position": null,
       "short_code": 213,
-      "status": "Active"
+      "status": "Released"
     },
     {
       "actual": "All five phases shipped. werk-shared::cli_display module owns the visual vocabulary (20-glyph registry + 7-role Palette). Universal color via output.palette() in tree, show, list, log, stats, insights. Tree has rich two-line root layout with ╭─/╰─ zones in interactive ≥80-col terminals; v1.5 compact path on pipes/NO_COLOR/--compact (byte-identical to baseline). Show has bold-cyan section headers, signal lines with semantic color. List dims completed rows, colors signal glyphs by category. Log epochs render as cyan zones with magenta testimony desire snapshots. Stats has bold headers, resolved-green vitals, danger-red overdue. Insights bar charts colored. Mutation echo (--show-after) on reality/desire/resolve/release: human mode default-on, JSON additive. Contextual footer hints on tree/show/list/log/stats. All 298 werk integration tests still pass, plus 4 new Palette unit tests.",
@@ -2274,7 +2274,7 @@
       "status": "Resolved"
     },
     {
-      "actual": "GitButler's --json --status-after returns {result, status} in one blob. werk --json returns minimal confirmation, requiring a second call.",
+      "actual": "Shipped via the same mutation_echo mechanism as #209. --json --show-after returns the combined {result, status} payload — agents get one round-trip.",
       "created_at": "2026-04-09T22:39:13.206274+00:00",
       "desired": "JSON mutation responses include the updated tension view — one round-trip for agents via combined result+show payload",
       "horizon": null,
@@ -2282,7 +2282,7 @@
       "parent_id": "01KNT6BF1ERTX9DNK11631DMNN",
       "position": null,
       "short_code": 215,
-      "status": "Active"
+      "status": "Resolved"
     },
     {
       "actual": "cli_display module landed with glyph registry (20 canonical glyphs) and Palette struct (7 color roles + bold). tree.rs imports glyph constants from the registry and constructs a Palette at entry. Output is byte-identical to pre-refactor baseline. All 298 werk integration tests pass, plus 4 new Palette unit tests.",
@@ -2527,7 +2527,7 @@
       "status": "Released"
     },
     {
-      "actual": "werk hooks install offers 5 pre-commit-only shipped hooks (flush, readme-tree, auto-stage, guard-delete, audit-log). No hooks exist for session boundaries, workspace entry, or structural transitions. The hook system has no lifecycle awareness beyond commit time.",
+      "actual": "werk hooks install offers shipped pre-commit-only hooks (readme-tree, guard-delete, audit-log; auto-flush removed). No hooks exist for session boundaries, workspace entry, or structural transitions. The hook system has no lifecycle awareness beyond commit time.",
       "created_at": "2026-04-14T11:16:28.256719+00:00",
       "desired": "werk hooks ships session-lifecycle hooks and more useful workhorse defaults — hook coverage extends beyond pre-commit to session open, session close, and structural transitions",
       "horizon": null,
@@ -2670,7 +2670,7 @@
       "status": "Resolved"
     },
     {
-      "actual": "Config CLI design vision established (session 2026-04-14): Four-Framework grouping, noun-verb surface, gesture sessions in scrollback, typographic polish (· gutter, [default X], — for unset), --json parity, editor escape hatch. Principles to apply to all surfaces not yet documented. Config CLI not yet built.",
+      "actual": "Config CLI shipped (#254 resolved). Second-round registry additions landed (#262 resolved). Human-friendly values across the CLI shipped (#280 resolved). werk show redesigned as composable CLI briefing with seven section flags (#298 resolved). Held: #255 (audit-and-elevate sweep across all surfaces), #263–268 (further config keys), #299 (epoch-scoped show defaults). Principles document still implicit, not canonized.",
       "created_at": "2026-04-14T21:35:36.935127+00:00",
       "desired": "Every werk surface feels world-class — each gesture beautiful, composable, and honest",
       "horizon": null,
@@ -3176,7 +3176,7 @@
       "status": "Active"
     },
     {
-      "actual": "show currently dumps all historical data (25 done children, all notes, last 10 mutations). The epoch boundary exists in the data (compute_frontier uses it) but the CLI rendering ignores it. Needs epoch timestamp filtering in render_theory_of_closure, render_notes, render_activity. Also needs a composable history query grammar — a separate design concern from the epoch-scoped default.",
+      "actual": "Shipped (commit b06fc944). show now scopes done children, notes, and activity to the present-epoch boundary (latest entry in the tension's epochs list). --history / -H restores the complete picture. JSON output gains epoch_scope (\"present\"|\"all\") and epoch_boundary (RFC3339 timestamp). Active and held children are never filtered. The epoch-scoped default is consistent with compute_frontier's recency boundary.",
       "created_at": "2026-04-16T08:49:44.080830+00:00",
       "desired": "werk show defaults to the present epoch — done/notes/activity filtered to the epoch boundary, with --history restoring the complete picture",
       "horizon": null,
@@ -3184,18 +3184,18 @@
       "parent_id": "01KP6YQNZ7C9Q0NPNFVE7AE767",
       "position": null,
       "short_code": 299,
-      "status": "Active"
+      "status": "Resolved"
     },
     {
-      "actual": "Position numbers accumulate gaps as children resolve (e.g. #2 has positions 1 and 7 with nothing between). The display honestly shows what's stored but a practitioner reads ▸1 and ▸7 as 'two of seven steps' when it means 'two steps, one numbered 7 from history'. Either auto-compact on resolve, warn about gaps, or renumber as a batch gesture.",
+      "actual": "Shipped (commit b06fc944). Position gaps surface as a ⋮ GAPS signal in show and tree (not silently rewritten — preserves \"signal by exception\" and \"no silent side effects\"). werk position --renumber <parent_id> compacts positions among the parent's positioned children to 1..N preserving order; held siblings stay held. Renumber supports --dry-run (matches #211 pattern) and wraps the multi-tension change in one gesture. JSON exposes structured position_gaps under temporal and a renumber result with from→to map.",
       "created_at": "2026-04-16T08:49:48.746577+00:00",
       "desired": "positioning logic is coherent — gaps in position numbers are either collapsed or surfaced as a signal, never silently misleading",
       "horizon": null,
       "id": "01KPAQPWPA7R99TGBJ067GVY9N",
-      "parent_id": "01KNT6BF1ERTX9DNK11631DMNN",
+      "parent_id": "01KP6YQNZ7C9Q0NPNFVE7AE767",
       "position": null,
       "short_code": 300,
-      "status": "Active"
+      "status": "Resolved"
     },
     {
       "actual": "Address::CrossSpace { space, inner: Box<Address> } variant added. Parser detects ≥2-char alphanumeric prefix before colon via is_space_name(). Inner parsing extracted to parse_address_inner() shared by both local and cross-space paths. Display roundtrips. 18 tests pass including cross-space tension, epoch, note, temporal, hash prefix, hyphens/underscores, sigil disambiguation, empty inner error, single-char rejection, accessors.",
@@ -3261,7 +3261,7 @@
       "parent_id": null,
       "position": null,
       "short_code": 306,
-      "status": "Active"
+      "status": "Resolved"
     },
     {
       "actual": "DRAFT spec exists at desk/werk/designs/werk-log-1.0-draft-spec.md. Authoritative-log premise not yet committed by Moritz. Op envelope, 1.0 op type set, warranty model, mutator semantics, fractional indexing, and open questions (encoding, signing, compaction, cross-space refs) all specified.",
@@ -3297,7 +3297,7 @@
       "status": "Active"
     },
     {
-      "actual": "werk-web /api/* covers tensions list/create + per-tension desired/reality/resolve/release/reopen + workspace get/list/select + field vitals/attention. Missing: note, horizon, snooze, recur, rm, move, split, merge, hold, position, compose, batch. Each is a small mutator; together they unlock claude@ doing structural moves not just capture.",
+      "actual": "werk-web /api/* covers tensions list/create + per-tension desired/reality/resolve/release/reopen + workspace get/list/select + field vitals/attention. View projections shipped: /api/views/{focus,horizon,deadlines,epoch,tree} plus /api/events SSE. Still missing as mutators: note, horizon, snooze, recur, rm, move, split, merge, hold, position, compose, batch.",
       "created_at": "2026-04-18T12:49:32.162510+00:00",
       "desired": "werk-web exposes the full gesture surface",
       "horizon": null,
@@ -3328,6 +3328,17 @@
       "position": null,
       "short_code": 312,
       "status": "Active"
+    },
+    {
+      "actual": "Baseline",
+      "created_at": "2026-05-08T18:36:04.693075+00:00",
+      "desired": "Sigil manual",
+      "horizon": null,
+      "id": "01KR4E066NVX4FCZYKM2QK2ZQ8",
+      "parent_id": null,
+      "position": null,
+      "short_code": 313,
+      "status": "Resolved"
     }
   ]
 }

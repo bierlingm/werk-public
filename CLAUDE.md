@@ -86,7 +86,7 @@ Plain `git`. One branch at a time. Use `gh` for PRs.
 - Stage explicitly (`git add <path>`); avoid `git add -A` so you don't sweep in `.werk/`, `codedb.snapshot`, or other ignored-but-still-noise state.
 - Read-only inspection (`git log`, `git blame`, `git diff`, `git show --stat`, `git status`) is always fine.
 - Never force-push, hard-reset, or amend pushed commits without explicit confirmation. Never `--no-verify` to skip hooks.
-- **Pre-commit hook** lives in `.githooks/pre-commit` and flushes `tensions.json` + updates README automatically. `core.hooksPath` is set to `.githooks` in this repo's local config.
+- **No pre-commit hook.** The auto-flush hook was deliberately removed (4a79df90). When the tension tree has changed, run `werk flush` (refreshes `tensions.json`) and `python3 .githooks/update-readme-tree.py` (refreshes the README trees) manually before committing. `core.hooksPath` is still set to `.githooks` in this repo's local config, but the directory holds no hook scripts.
 
 ## Code Quality
 
